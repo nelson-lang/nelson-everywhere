@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "file": "solve_linear_system.m",
+      "title": {
+        "en_US": "Solve a linear system",
+        "fr_FR": "Résoudre un système linéaire"
+      },
+      "description": {
+        "en_US": "Solve a small symmetric system and verify its residual.",
+        "fr_FR": "Résoudre un petit système symétrique et vérifier son résidu."
+      },
+      "tags": [
+        "linear-system",
+        "beginner"
+      ],
+      "requirements": []
+    },
+    {
+      "file": "matrix_decompositions.m",
+      "title": {
+        "en_US": "Compare matrix decompositions",
+        "fr_FR": "Comparer des décompositions matricielles"
+      },
+      "description": {
+        "en_US": "Validate LU, QR and eigenvalue factorizations numerically.",
+        "fr_FR": "Valider numériquement les factorisations LU, QR et en valeurs propres."
+      },
+      "tags": [
+        "decomposition",
+        "matrix"
+      ],
+      "requirements": []
+    },
+    {
+      "file": "preconditioned_conjugate_gradient.m",
+      "title": {
+        "en_US": "Preconditioned conjugate gradient",
+        "fr_FR": "Gradient conjugué préconditionné"
+      },
+      "description": {
+        "en_US": "Compare an iterative sparse solve with and without incomplete Cholesky preconditioning.",
+        "fr_FR": "Comparer une résolution creuse itérative avec et sans préconditionnement de Cholesky incomplet."
+      },
+      "tags": [
+        "iterative-solver",
+        "sparse",
+        "preconditioning"
+      ],
+      "requirements": []
+    }
+  ]
+}

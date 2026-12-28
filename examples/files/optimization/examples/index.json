@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "file": "unconstrained_minimum.m",
+      "title": {
+        "en_US": "Unconstrained minimization",
+        "fr_FR": "Minimisation sans contrainte"
+      },
+      "description": {
+        "en_US": "Locate the minimum of a smooth two-variable objective.",
+        "fr_FR": "Trouver le minimum d'une fonction objectif lisse à deux variables."
+      },
+      "tags": [
+        "optimization",
+        "unconstrained"
+      ],
+      "requirements": []
+    },
+    {
+      "file": "constrained_quadratic.m",
+      "title": {
+        "en_US": "Constrained quadratic program",
+        "fr_FR": "Programme quadratique sous contraintes"
+      },
+      "description": {
+        "en_US": "Solve a bounded quadratic problem with a linear inequality.",
+        "fr_FR": "Résoudre un problème quadratique borné avec une inégalité linéaire."
+      },
+      "tags": [
+        "optimization",
+        "constraints"
+      ],
+      "requirements": []
+    },
+    {
+      "file": "fit_noisy_ellipse.m",
+      "title": {
+        "en_US": "Fit a noisy ellipse",
+        "fr_FR": "Ajuster une ellipse bruitée"
+      },
+      "description": {
+        "en_US": "Estimate the center, axes and rotation of an ellipse using unconstrained optimization.",
+        "fr_FR": "Estimer le centre, les axes et la rotation d’une ellipse par optimisation sans contrainte."
+      },
+      "tags": [
+        "fitting",
+        "geometry",
+        "fminsearch"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    }
+  ]
+}

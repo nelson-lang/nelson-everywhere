@@ -1,0 +1,1015 @@
+{
+  "id": "builtin.utility",
+  "title": "Utility",
+  "version": "1.0.0",
+  "format": "nflow-3",
+  "metadata": {
+    "author": "Allan CORNET",
+    "created": "2026-03-21",
+    "tool": "Nelson nflow"
+  },
+  "comment": "Utility blocks such as switches, comments, and subsystems",
+  "license": "LGPL-3.0",
+  "builtin": true,
+  "blocks": [
+    {
+      "type": "comment",
+      "label": "Comment",
+      "icon": "comment.svg",
+      "phases": [],
+      "width": 220,
+      "height": 120,
+      "inputs": [],
+      "outputs": [],
+      "defaultParams": {
+        "CommentText": "",
+        "ShowBorder": true
+      },
+      "paramSpecs": {
+        "CommentText": {
+          "kind": "string"
+        },
+        "ShowBorder": {
+          "kind": "boolean"
+        }
+      },
+      "render": {
+        "type": "comment",
+        "bodyClass": "nf-block"
+      }
+    },
+    {
+      "type": "Switch",
+      "label": "Switch",
+      "icon": "Switch.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 0,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 80,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "Criteria": "u2 >= Threshold",
+        "Threshold": 0
+      },
+      "paramSpecs": {
+        "Criteria": {
+          "kind": "enum",
+          "values": [
+            "u2 >= Threshold",
+            "u2 > Threshold",
+            "u2 ~= 0"
+          ]
+        },
+        "Threshold": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "math",
+        "bodyClass": "nf-block",
+        "mathGroupClass": "nf-switch-formula"
+      }
+    },
+    {
+      "type": "MultiPortSwitch",
+      "label": "Multiport Switch",
+      "icon": "MultiPortSwitch.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 40,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 20,
+          "y": 0,
+          "side": "top"
+        },
+        {
+          "x": 0,
+          "y": 20,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 60,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 40,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "DataPortCount": 3
+      },
+      "paramSpecs": {
+        "DataPortCount": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "exports/MultiPortSwitch.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 40,
+        "height": 90
+      }
+    },
+    {
+      "type": "ManualSwitch",
+      "label": "Toggle Switch",
+      "icon": "ManualSwitch.svg",
+      "phases": [
+        "OUTPUT"
+      ],
+      "width": 80,
+      "height": 50,
+      "inputs": [],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 25,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "State": 0,
+        "OnLabel": "ON",
+        "OffLabel": "OFF",
+        "OnValue": 1,
+        "OffValue": 0
+      },
+      "paramSpecs": {
+        "State": {
+          "kind": "expression"
+        },
+        "OnLabel": {
+          "kind": "string"
+        },
+        "OffLabel": {
+          "kind": "string"
+        },
+        "OnValue": {
+          "kind": "expression"
+        },
+        "OffValue": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "toggle"
+      }
+    },
+    {
+      "type": "SubSystem",
+      "icon": "SubSystem.svg",
+      "label": "Subsystem",
+      "phases": [
+        "INIT",
+        "OUTPUT",
+        "ALGEBRAIC",
+        "UPDATE"
+      ],
+      "width": 120,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 120,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "name": "Subsystem",
+        "subsystem": null
+      },
+      "paramSpecs": {
+        "name": {
+          "kind": "string"
+        }
+      },
+      "render": {
+        "type": "math",
+        "bodyClass": "nf-block",
+        "mathGroupClass": "nf-subsystem-formula",
+        "formula": "\\mathsf{Sub}"
+      }
+    },
+    {
+      "type": "Mux",
+      "label": "Mux",
+      "icon": "Mux.svg",
+      "phases": [
+        "OUTPUT"
+      ],
+      "width": 8,
+      "height": 40,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 10,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 30,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 8,
+          "y": 20,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "Inputs": 2
+      },
+      "paramSpecs": {
+        "Inputs": {
+          "kind": "expression"
+        }
+      }
+    },
+    {
+      "type": "Demux",
+      "label": "Demux",
+      "icon": "Demux.svg",
+      "phases": [
+        "OUTPUT"
+      ],
+      "width": 8,
+      "height": 40,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 20,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 8,
+          "y": 10,
+          "side": "right"
+        },
+        {
+          "x": 8,
+          "y": 30,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "Outputs": 2
+      },
+      "paramSpecs": {
+        "Outputs": {
+          "kind": "expression"
+        }
+      }
+    },
+    {
+      "type": "DataTypeConversion",
+      "label": "Convert",
+      "icon": "DataTypeConversion.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 90,
+      "height": 50,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 25,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 90,
+          "y": 25,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "OutDataType": "double",
+        "SaturateOnOverflow": true,
+        "Rounding": "nearest"
+      },
+      "paramSpecs": {
+        "OutDataType": {
+          "kind": "enum",
+          "values": [
+            "double",
+            "single",
+            "float",
+            "int8",
+            "uint8",
+            "int16",
+            "uint16",
+            "int32",
+            "uint32",
+            "int64",
+            "uint64",
+            "boolean",
+            "logical",
+            "bool",
+            ""
+          ]
+        },
+        "SaturateOnOverflow": {
+          "kind": "boolean"
+        },
+        "Rounding": {
+          "kind": "enum",
+          "values": [
+            "nearest",
+            "floor",
+            "ceiling",
+            "ceil",
+            "zero",
+            "fix"
+          ]
+        }
+      }
+    },
+    {
+      "type": "InitialCondition",
+      "label": "IC",
+      "icon": "InitialCondition.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 90,
+      "height": 50,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 25,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 90,
+          "y": 25,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "InitialValue": 0
+      },
+      "paramSpecs": {
+        "InitialValue": {
+          "kind": "expression"
+        }
+      }
+    },
+    {
+      "type": "DataStoreMemory",
+      "label": "Data Store Memory",
+      "icon": "DataStoreMemory.svg",
+      "phases": [
+        "INIT"
+      ],
+      "width": 70,
+      "height": 60,
+      "inputs": [],
+      "outputs": [],
+      "defaultParams": {
+        "DataStoreName": "A",
+        "InitialValue": 0
+      },
+      "paramSpecs": {
+        "DataStoreName": {
+          "kind": "string"
+        },
+        "InitialValue": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "exports/DataStoreMemory.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 70,
+        "height": 60
+      }
+    },
+    {
+      "type": "DataStoreWrite",
+      "label": "Data Store Write",
+      "icon": "DataStoreWrite.svg",
+      "phases": [
+        "INIT",
+        "UPDATE"
+      ],
+      "width": 70,
+      "height": 60,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 30,
+          "side": "left"
+        }
+      ],
+      "outputs": [],
+      "defaultParams": {
+        "DataStoreName": "A"
+      },
+      "paramSpecs": {
+        "DataStoreName": {
+          "kind": "string"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "exports/DataStoreWrite.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 70,
+        "height": 60
+      }
+    },
+    {
+      "type": "DataStoreRead",
+      "label": "Data Store Read",
+      "icon": "DataStoreRead.svg",
+      "phases": [
+        "OUTPUT"
+      ],
+      "width": 70,
+      "height": 60,
+      "inputs": [],
+      "outputs": [
+        {
+          "x": 70,
+          "y": 30,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "DataStoreName": "A"
+      },
+      "paramSpecs": {
+        "DataStoreName": {
+          "kind": "string"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "exports/DataStoreRead.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 70,
+        "height": 60
+      }
+    },
+    {
+      "type": "Selector",
+      "label": "Selector",
+      "icon": "Selector.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 80,
+      "height": 50,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 25,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 25,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "Indices": "1"
+      },
+      "paramSpecs": {
+        "Indices": {
+          "kind": "expression"
+        }
+      }
+    },
+    {
+      "type": "Reshape",
+      "label": "Reshape",
+      "icon": "Reshape.svg",
+      "phases": [
+        "INIT",
+        "ALGEBRAIC"
+      ],
+      "width": 80,
+      "height": 50,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 25,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 25,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "OutputDimensions": ""
+      },
+      "paramSpecs": {
+        "OutputDimensions": {
+          "kind": "expression"
+        }
+      }
+    },
+    {
+      "type": "Concatenate",
+      "label": "Concatenate",
+      "icon": "Concatenate.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 60,
+      "height": 60,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 20,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 60,
+          "y": 30,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "ConcatenateDimension": 1
+      },
+      "paramSpecs": {
+        "ConcatenateDimension": {
+          "kind": "expression"
+        }
+      }
+    },
+    {
+      "type": "BusCreator",
+      "label": "Bus Creator",
+      "icon": "BusCreator.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 80,
+      "height": 70,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 25,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 45,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 35,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "BusType": "",
+        "NonVirtual": false,
+        "MemberNames": []
+      },
+      "paramSpecs": {
+        "BusType": {
+          "kind": "string"
+        },
+        "NonVirtual": {
+          "kind": "boolean"
+        }
+      }
+    },
+    {
+      "type": "BusSelector",
+      "label": "Bus Selector",
+      "icon": "BusSelector.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 85,
+      "height": 70,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 35,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 85,
+          "y": 25,
+          "side": "right"
+        },
+        {
+          "x": 85,
+          "y": 45,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "SelectedSignals": [],
+        "OutputAsBus": false
+      },
+      "paramSpecs": {
+        "OutputAsBus": {
+          "kind": "boolean"
+        }
+      }
+    },
+    {
+      "type": "Merge",
+      "label": "Merge",
+      "icon": "Merge.svg",
+      "phases": [
+        "INIT",
+        "ALGEBRAIC"
+      ],
+      "width": 40,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 30,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 50,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 40,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "InitialOutput": 0
+      },
+      "paramSpecs": {
+        "InitialOutput": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "exports/Merge.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 40,
+        "height": 80
+      }
+    },
+    {
+      "type": "Function-CallGenerator",
+      "label": "Function-Call Generator",
+      "icon": "Function-CallGenerator.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 90,
+      "height": 60,
+      "inputs": [],
+      "outputs": [
+        {
+          "x": 90,
+          "y": 30,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "NumberOfIterations": 1
+      },
+      "paramSpecs": {
+        "NumberOfIterations": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "exports/Function-CallGenerator.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 90,
+        "height": 60
+      }
+    },
+    {
+      "type": "functionCallSplit",
+      "label": "Function-Call Split",
+      "icon": "functionCallSplit.svg",
+      "phases": [],
+      "width": 60,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 60,
+          "y": 30,
+          "side": "right"
+        },
+        {
+          "x": 60,
+          "y": 50,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {},
+      "paramSpecs": {},
+      "render": {
+        "type": "image",
+        "src": "exports/functionCallSplit.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 60,
+        "height": 80
+      }
+    },
+    {
+      "type": "iteratorNumber",
+      "label": "Iterator Number",
+      "icon": "iteratorNumber.svg",
+      "phases": [
+        "OUTPUT"
+      ],
+      "width": 70,
+      "height": 50,
+      "inputs": [],
+      "outputs": [
+        {
+          "x": 70,
+          "y": 25,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {},
+      "paramSpecs": {},
+      "render": {
+        "type": "image",
+        "src": "exports/iteratorNumber.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 70,
+        "height": 50
+      }
+    },
+    {
+      "type": "iteratorCondition",
+      "label": "Iterator Condition",
+      "icon": "iteratorCondition.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 70,
+      "height": 50,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 25,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 70,
+          "y": 25,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {},
+      "paramSpecs": {},
+      "render": {
+        "type": "image",
+        "src": "exports/iteratorCondition.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 70,
+        "height": 50
+      }
+    },
+    {
+      "type": "Width",
+      "label": "Width",
+      "icon": "Width.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 80,
+      "height": 50,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 25,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 25,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {},
+      "paramSpecs": {}
+    },
+    {
+      "type": "SignalConversion",
+      "label": "Signal Conversion",
+      "icon": "SignalConversion.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 90,
+      "height": 50,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 25,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 90,
+          "y": 25,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {},
+      "paramSpecs": {}
+    },
+    {
+      "type": "Assignment",
+      "label": "Assignment",
+      "icon": "Assignment.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 90,
+      "height": 60,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 20,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 90,
+          "y": 30,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "Indices": [
+          1
+        ]
+      },
+      "paramSpecs": {
+        "Indices": {
+          "kind": "expression"
+        }
+      }
+    },
+    {
+      "type": "BusAssignment",
+      "label": "Bus Assignment",
+      "icon": "BusAssignment.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 100,
+      "height": 60,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 20,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 100,
+          "y": 30,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "AssignedSignals": []
+      },
+      "paramSpecs": {}
+    }
+  ]
+}

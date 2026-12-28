@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "file": "step_response.m",
+      "title": {
+        "en_US": "Time-domain response",
+        "fr_FR": "Réponse temporelle"
+      },
+      "description": {
+        "en_US": "Plot the step response of a stable second-order model.",
+        "fr_FR": "Tracer la réponse indicielle d'un modèle stable du second ordre."
+      },
+      "tags": [
+        "control",
+        "time-response"
+      ],
+      "requirements": [
+        "control-system",
+        "plots"
+      ]
+    },
+    {
+      "file": "frequency_response.m",
+      "title": {
+        "en_US": "Frequency-domain response",
+        "fr_FR": "Réponse fréquentielle"
+      },
+      "description": {
+        "en_US": "Inspect gain and phase across frequency for a low-pass model.",
+        "fr_FR": "Examiner le gain et la phase en fonction de la fréquence pour un modèle passe-bas."
+      },
+      "tags": [
+        "control",
+        "frequency-response"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    },
+    {
+      "file": "ball_on_plate_lqr.m",
+      "title": {
+        "en_US": "Ball-on-plate LQR tracking",
+        "fr_FR": "Suivi LQR boule sur plaque"
+      },
+      "description": {
+        "en_US": "Design a state-feedback controller, integrate a rolling-ball plate model and animate the ball, reference path and actuator linkages.",
+        "fr_FR": "Concevoir une commande par retour d'etat, integrer un modele de boule sur plaque et animer la boule, la consigne et les biellettes."
+      },
+      "tags": [
+        "control",
+        "lqr",
+        "state-feedback",
+        "ode45",
+        "animation"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    },
+    {
+      "file": "pid_closed_loop.m",
+      "title": {
+        "en_US": "Filtered PID closed loop",
+        "fr_FR": "Boucle fermée avec PID filtré"
+      },
+      "description": {
+        "en_US": "Build a filtered PID controller, close the feedback loop and inspect stability and tracking.",
+        "fr_FR": "Construire un PID filtré, fermer la boucle et examiner stabilité et suivi de consigne."
+      },
+      "tags": [
+        "control",
+        "pid",
+        "feedback",
+        "step-response"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    }
+  ]
+}

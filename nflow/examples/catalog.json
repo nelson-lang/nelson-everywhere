@@ -1,0 +1,1431 @@
+{
+  "groups": [
+    {
+      "name": "nflow:causal",
+      "title": "Causal",
+      "source": "nflow",
+      "examples": [
+        {
+          "title": "Amplitude Modulation - Message x Carrier",
+          "description": "A slow message sine (0.2 Hz) multiplies a fast carrier sine (2 Hz) to form a double-sideband product. The scope overlays message, their product and the carrier so the carrier riding inside the message envelope is visible.",
+          "kind": "model",
+          "file": "nflow-example:/causal/Amplitude_Modulation_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "Bus Assignment Demo",
+          "description": "Groups a position vector and a scalar count into a bus (busCreator), replaces the 'count' member with a new value (busAssignment), then reads both members back out (busSelector). 'pos' passes through unchanged; 'count' is overwritten.",
+          "kind": "model",
+          "file": "nflow-example:/causal/Bus_Assignment_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Chirp Frequency Response - Low-pass",
+          "description": "A linear chirp sweeps 0.1 -> 3 Hz over 20 s into a first-order low-pass 1/(0.15 s + 1). The scope overlays the raw chirp and the filtered output: as the sweep frequency climbs, the low-pass rolls the amplitude off, so the filtered trace shrinks while the input stays at full amplitude.",
+          "kind": "model",
+          "file": "nflow-example:/causal/Chirp_Frequency_Response_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 3
+        },
+        {
+          "title": "Complementary Filter",
+          "description": "Complementary filter estimating a 0.2 Hz sine angle from two imperfect sensors: an accelerometer-like reading (angle + noise) goes through a 0.5 Hz low-pass filter, while a gyroscope-like rate (derivative + 0.2 bias) is integrated, then high-passed at 0.5 Hz to remove the drift. Their sum tracks the true angle: the scope overlays the true angle, the noisy accelerometer reading and the fused estimate.",
+          "kind": "model",
+          "file": "nflow-example:/causal/complementary_filter.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 11
+        },
+        {
+          "title": "Coulomb & Viscous Friction Demo",
+          "description": "A sinusoidal velocity drives a Coulomb & Viscous Friction block (y = Gain*u + Offset*sign(u)). Scopes compare the input velocity and the resulting friction force, showing the viscous slope plus the Coulomb jump at zero.",
+          "kind": "model",
+          "file": "nflow-example:/causal/Coulomb_Viscous_Friction_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "Logic Gates Demo",
+          "description": "Logic Gates Demo - AND, OR, XOR, NOT with constant inputs and scope outputs",
+          "kind": "model",
+          "file": "nflow-example:/causal/Logic_Gates_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 15
+        },
+        {
+          "title": "Nonlinear Elements - Saturation vs Dead-zone",
+          "description": "A sine of amplitude 1.5 is fed through two static nonlinearities. Saturation clips it to +/-1 (flat tops), while the dead-zone [-0.5,0.5] holds the output at zero near the origin and passes the offset excess beyond. The scope overlays the input with both shaped signals.",
+          "kind": "model",
+          "file": "nflow-example:/causal/Nonlinear_Elements_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "PID Demo - P vs PI vs PID",
+          "description": "P vs PI vs PID on the same lightly damped plant 1/(s^2+0.5s+1), step at t=1 s. P (Kp=2) oscillates toward 2/3 and keeps a steady-state error; PI (Kp=2, Ki=1) removes the error but overshoots by about 40% and is still ringing at 10 s; PID (Kp=3, Ki=1.5, Kd=1.2) settles at 1 with about 15% overshoot. The first scope overlays the plant outputs, the second the control signals (note the derivative kick at the step).",
+          "kind": "model",
+          "file": "nflow-example:/causal/PID_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 18
+        },
+        {
+          "title": "Second-Order Responses - Damping Comparison",
+          "description": "Second-order step responses: the same unit step drives three plants that differ only in their damping. Underdamped 1/(s^2+0.4s+1) rings, overdamped 1/(s^2+3s+2) crawls, resonant 4/(s^2+0.5s+4) overshoots strongly. The scope overlays the three so the damping regimes can be compared at a glance.",
+          "kind": "model",
+          "file": "nflow-example:/causal/Second_Order_Responses_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 5
+        },
+        {
+          "title": "Signal Utilities Demo",
+          "description": "Demonstrates four signal-routing niche blocks: width (element count of a vector), signalConversion (identity pass-through), enumeratedConstant (a fixed enumeration value) and assignment (write elements of a base vector at given indices).",
+          "kind": "model",
+          "file": "nflow-example:/causal/Signal_Utilities_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 12
+        },
+        {
+          "title": "WGS84 Gravity Annotated",
+          "description": "WGS-84 normal gravity on the reference ellipsoid.",
+          "kind": "model",
+          "file": "nflow-example:/causal/WGS84_Gravity_Annotated.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 25
+        }
+      ]
+    },
+    {
+      "name": "nflow:acausal",
+      "title": "Acausal",
+      "source": "nflow",
+      "examples": [
+        {
+          "title": "Acausal Brake",
+          "description": "Acausal rotational demo: a signal-actuated brake stops a spinning flywheel.\n\nPhysics: the flywheel (Inertia J = 1 kg.m2) starts at w0 = 10 rad/s. The RotBrake applies a friction torque to ground whose peak magnitude is set by its signal input (constant 4 N.m). The friction is tanh-regularised around w = 0 (parameter w_eps), so the model is event-free and integrates smoothly with a fixed-step solver: J dw/dt = -tau_brake(w). The flywheel therefore decelerates and settles at rest (w -> 0 in about 2.5 s). The RotSpeedSensor measures the shaft speed; the Scope plots w(t) and the ToWorkspace block exports it as the variable 'w'.\n\nWiring: the three rotational flanges (RotBrake, Inertia, RotSpeedSensor) share ONE physical node -- the green pins joined by the vertical wire on the left. This is an undirected acausal connection (no arrows): torques sum to zero and the speed is common. The constant signal comes in from the top into the brake's actuation input; the sensor's signal output leaves at the bottom to the scope and the workspace export -- so signal wires and the physical bus stay on opposite sides.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_Brake_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "Acausal Buck Converter",
+          "description": "Open-loop synchronous-buck step-down converter. A 12 V DC source feeds an ideal high-side switch gated by a 10 kHz pulse at 50% duty; an ideal freewheeling diode, a series inductor and an output RC load form the LC filter. In continuous conduction the averaged output follows Vout = D * Vin, so the load settles near 6 V. The Scope plots the output voltage; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_Buck_Converter_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 11
+        },
+        {
+          "title": "Acausal Buck Converter PID",
+          "description": "Closed-loop (voltage-mode) PID buck converter. A PID regulator acts on the error between a 5 V reference and the measured output voltage; its saturated 0..1 output is the duty, which a 10 kHz sawtooth carrier and a relational comparator (carrier < duty) turn into the PWM gate of the ideal high-side switch. The ideal freewheeling diode and the LC output filter (L = 1 mH, C = 100 uF, R = 5) average the switched rail. The loop drives the duty toward Vref / Vin and the output settles at the 5 V reference regardless of the 12 V input rail. Each switching instant is a located zero-crossing of (carrier - duty), so the DAE solver reinitialises at the flip instead of error-testing across the gate step, and the comparator sees the live pid duty because the roots callback refreshes the algebraic chain. The Scope plots the regulated output; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_Buck_Converter_PID_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 15
+        },
+        {
+          "title": "Acausal Buck Converter PWM",
+          "description": "Closed-form PWM buck step-down converter. A 10 kHz sawtooth carrier (0..1) and a constant duty reference feed a relational comparator (carrier < duty) whose 0/1 output gates the ideal high-side switch: a trailing-edge PWM modulator built from signal blocks instead of a fixed pulse source, so the duty is a tunable input. The ideal freewheeling diode and the LC output filter (L = 1 mH, C = 100 uF, R = 5) average the switched rail, so in continuous conduction the load settles at Vout = D * Vin = 0.4 * 12 = 4.8 V. The comparator exposes its carrier-minus-duty crossing as a zero-crossing surface, so the DAE solver locates each switching instant and reinits there instead of error-testing across the gate step. The Scope plots the output voltage; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_Buck_Converter_PWM_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 13
+        },
+        {
+          "title": "Acausal Contact (ElastoGap)",
+          "description": "Acausal 1-D contact demo: a mass driven by a constant force meets a compliant one-sided contact (ElastoGap) with an initial gap. While the gap is open the mass moves freely; once closed, the contact acts as a spring-damper that pushes back -- a unilateral (non-penetrating) contact, regularised so it stays event-free. The three translational flanges share one physical node. The Scope plots the mass position; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_Contact_ElastoGap_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Acausal DC Motor",
+          "description": "Acausal DC-motor demo (mixed electrical + mechanical): a 1 V source drives an armature (Resistor R = 1, Inductor L = 1) feeding an EMF converter (back-emf v = k w, torque tau = k i, k = 1); the EMF spins a flywheel (Inertia J = 1) loaded by a rotational damper (d = 1) held to a rotational reference. The motor accelerates until the electromagnetic torque balances the viscous load, reaching a steady shaft speed. NOTE: mixing an electrical DAE island with a mechanical island requires the DAE solver. The Scope plots shaft speed; ToWorkspace exports it as w.\n\nLayout: an electrical loop on the left (Resistor + Inductor + EMF across the top, constant source below, ground at bottom) and a mechanical column to its right (flywheel, speed sensor, damper) whose flanges share the EMF shaft; the sensor signal drops to the scope and workspace stacked to the right.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_DC_Motor_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 12
+        },
+        {
+          "title": "Acausal EMF DC Motor",
+          "description": "Acausal DC-motor demo (mixed electrical + mechanical): a constant voltage drives a resistor and an EMF converter (v = k*w, tau = k*i); the EMF spins a flywheel (Inertia) loaded by a rotational damper and held to a rotational reference. The motor accelerates until the electrical torque balances the viscous load, reaching a steady speed. NOTE: mixing an electrical DAE island with a mechanical island requires the DAE solver. The Scope plots shaft speed; ToWorkspace exports it.\n\nLayout: a roomy electrical loop on the left (Resistor + EMF on top, source below, ground at bottom) and a tight mechanical column to its right (flywheel, speed sensor, damper) whose left flanges share one physical node. The flywheel sits above the EMF so its top flange joins the column with a single clean elbow; the reference sits off the damper, and the sensor signal drops to the scope and workspace stacked to the right at the sensor's output level.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_EMF_DC_Motor_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 11
+        },
+        {
+          "title": "Acausal Freewheel",
+          "description": "Acausal one-way-clutch demo: a prescribed rotating source drives a flywheel through a Freewheel (overrunning clutch). Torque is transmitted only while the source overruns the flywheel; when the source slows, the clutch releases and the flywheel coasts on its own inertia. The Scope plots flywheel speed; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_Freewheel_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "Acausal Half-Wave Rectifier",
+          "description": "Acausal half-wave rectifier: a sine AC source (via a SignalVoltage) feeds a diode into an RC load. The diode conducts only on positive half-cycles and the capacitor smooths the output, so the load voltage is a rectified, ripple-smoothed waveform. The Scope plots the output voltage; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_Half_Wave_Rectifier_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 10
+        },
+        {
+          "title": "Acausal Mass-Spring-Damper",
+          "description": "Acausal mass-spring-damper: a mass connected to a wall through a parallel spring and damper, released from an initial offset, oscillates and decays to its equilibrium position -- a classic second-order response. The translational flanges share physical nodes. The Scope plots the mass position; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_Mass_Spring_Damper_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Acausal RC low-pass in a subsystem",
+          "description": "A self-contained acausal RC low-pass circuit grouped inside a plain subsystem (Tier 1: acausal components inside a subsystem). The subsystem 'RC_Lowpass' holds a sinusoidal voltage source, a resistor, a capacitor to ground and a voltage sensor wired with physical wires; it exposes the sensed capacitor voltage as its single output. On simulation NFlow.internal.acausalExpand recurses into the subsystem and lowers the physical wires into a nested physicalIsland (the engine simulates it exactly like a top-level island). The Scope plots the filtered capacitor voltage and ToWorkspace exports it. tau = R*C = 100*1e-3 = 0.1 s.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_Subsystem_RC_Lowpass.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 3
+        },
+        {
+          "title": "Acausal RLC Circuit",
+          "description": "Acausal series RLC circuit: a constant voltage source drives a resistor, inductor and capacitor in series to ground. The inductor and capacitor exchange energy while the resistor damps it, so the capacitor voltage rings and settles to the source value -- a damped second-order electrical response. The Scope plots the capacitor voltage; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_RLC_Circuit_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 9
+        },
+        {
+          "title": "Acausal Rotational Drivetrain",
+          "description": "Acausal rotational drivetrain: two inertias coupled by an ideal gear, driven by a constant torque and loaded by a rotational damper to a fixed reference. The gear scales speed and torque by its ratio; the output shaft accelerates to the steady speed where drive torque balances damping. The Scope plots the output-shaft speed; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_Rotational_Drivetrain_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 9
+        },
+        {
+          "title": "Acausal Series RLC (AC)",
+          "description": "Acausal series RLC circuit driven by a sinusoidal voltage source. The source feeds a resistor, an inductor, a current sensor and a capacitor in series to ground. After the initial transient the capacitor voltage settles into a steady sinusoid, phase-shifted and scaled by the frequency response of the second-order circuit; the current sensor reports the loop current i = C dVc/dt. The Scope plots the capacitor voltage and the loop current; ToWorkspace exports both.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_Series_RLC_AC_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 11
+        },
+        {
+          "title": "Acausal Thermal Heatsink",
+          "description": "Acausal thermal RC demo: a heated thermal mass (HeatCapacitor) loses heat through a thermal resistance to a fixed ambient temperature. The body temperature relaxes exponentially toward ambient -- a first-order thermal (RC) response. The heat-port nodes are the physical connections. The Scope plots the body temperature; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Acausal_Thermal_Heatsink_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "Bearing Friction",
+          "description": "Bearing friction bringing a spinning inertia to rest.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Bearing_Friction.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 5
+        },
+        {
+          "title": "Body Radiation",
+          "description": "A body radiating heat to a fixed ambient (Stefan-Boltzmann).",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Body_Radiation.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "Brake (Signal)",
+          "description": "A signal-actuated brake decelerating a spinning inertia.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Brake_Signal.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "CCC Source",
+          "description": "Current-controlled current source driving a load.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_CCC_Source.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "CCV Source",
+          "description": "Current-controlled voltage source.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_CCV_Source.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Clutch Two Inertias",
+          "description": "A clutch pulling two inertias to a common speed.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Clutch_TwoInertia.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "Conductor Divider",
+          "description": "Two conductors in series divide the source voltage.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Conductor_Divider.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Constant Rotational Speed",
+          "description": "A flange driven at a prescribed angular velocity.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Constant_RotSpeed.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "Constant Speed",
+          "description": "A flange driven at a prescribed constant velocity.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Constant_Speed.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "Coulomb Friction",
+          "description": "Regularised Coulomb friction bringing a mass to rest.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Coulomb_Friction.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 5
+        },
+        {
+          "title": "Current Divider",
+          "description": "A current source splits between two parallel resistors.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Current_Divider.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "DC Motor (EMF)",
+          "description": "A DC motor: armature coupled to an inertia through an EMF.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_DC_Motor_EMF.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 13
+        },
+        {
+          "title": "Deep Diode",
+          "description": "A deeply forward-biased diode operating point.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Deep_Diode.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Diode Operating Point",
+          "description": "A resistor drives a diode: Shockley operating point.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Diode_Operating_Point.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Exp-Sine Force MSD",
+          "description": "Exponentially damped sine force on a mass-spring-damper.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_ExpSineForce_MSD.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Exp-Sine RC",
+          "description": "Exponentially damped sine voltage driving an RC.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_ExpSine_RC.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Extreme Gear Ratio",
+          "description": "A gear with an extreme ratio folding a large equivalent inertia.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Extreme_Gear.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Freewheel Engaged",
+          "description": "A freewheel engaging (a overruns b) and braking the inertia.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Freewheel_Engaged.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 3
+        },
+        {
+          "title": "Freewheel Free",
+          "description": "A freewheel disengaged (a does not overrun b); the inertia coasts.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Freewheel_Free.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 3
+        },
+        {
+          "title": "Geared Inertia",
+          "description": "Two inertias coupled by an ideal gear under a torque.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Geared_Inertia.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Gyrator as Inductor",
+          "description": "A gyrator terminated by a capacitor behaves like an inductor.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Gyrator_Inductor.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Half-Wave Rectifier",
+          "description": "Sine source, diode and smoothing capacitor with a load.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_HalfWave_Rectifier.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Heat-Flow Body",
+          "description": "A body heated by a constant heat flow, losing heat to ambient.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_HeatFlow_Body.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Heat-Flow Sensor Cooling",
+          "description": "A cooling body; the sensor reads the heat loss.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_HeatFlowSensor_Cooling.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Heating Resistor",
+          "description": "A resistor dissipating its power as heat into a thermal body.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Heating_Resistor.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 9
+        },
+        {
+          "title": "High-Q RLC",
+          "description": "A lightly damped high-Q RLC ringing for many periods.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_HighQ_RLC.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Idle Branch",
+          "description": "An ideal open branch carries no current.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Idle_Branch.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Inverting Op-Amp",
+          "description": "Ideal op-amp inverting amplifier, gain -Rf/Rin.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Inverting_OpAmp.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "LC Conservative",
+          "description": "A lossless LC tank oscillating without decay.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_LC_Conservative.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "Lever Ratio",
+          "description": "A lever imposing a kinematic ratio between its flanges.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Lever_Ratio.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 5
+        },
+        {
+          "title": "Linear Motor (TEMF)",
+          "description": "A linear motor from a translational EMF driving a mass.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Linear_Motor_TEMF.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 13
+        },
+        {
+          "title": "Linear Speed Force",
+          "description": "Mass slowed by a linear speed-dependent force.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Linear_SpeedForce.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 5
+        },
+        {
+          "title": "Mass Under Gravity",
+          "description": "A mass in free fall under its own weight.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_MassWithWeight_FreeFall.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "Mass-Damper",
+          "description": "Mass coasting to rest through a viscous damper.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Mass_Damper.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "Mass-Spring",
+          "description": "Undamped mass on a spring released from a displacement.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Mass_Spring.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "Mass-Spring Long Run",
+          "description": "A conservative mass-spring over many periods.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_MassSpring_LongRun.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "NMOS Diode-Connected",
+          "description": "Diode-connected N-MOSFET square-law operating point.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_NMOS_Diode_Connected.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "NPN Diode-Connected",
+          "description": "Diode-connected NPN bipolar transistor bias point.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_NPN_Diode_Connected.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Op-Amp Integrator",
+          "description": "Ideal op-amp integrator, output ramps as -(1/RC) int Vin.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_OpAmp_Integrator.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Parallel RLC",
+          "description": "A current source feeds a parallel RLC tank.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Parallel_RLC.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Planar Double Pendulum",
+          "description": "Planar 2-D multibody demo: a double pendulum -- two rigid bodies joined by revolute joints, hanging from a fixed world frame -- swings under gravity. Its motion is chaotic and highly sensitive to initial conditions. Constraints are Baumgarte-stabilised. (Planar island: simulation only, no code generation.) The Scope plots a tip coordinate; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Planar_Double_Pendulum_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Planar Pendulum",
+          "description": "Planar 2-D single rod pendulum: a uniform rod (length 1, mass 1) pivoted at one end to a fixed world frame, released horizontally, swings under gravity. The body angle follows the physical-pendulum equation I_pivot phi'' = -m g d cos(phi). The Scope plots the angle; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Planar_Pendulum.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "Planar Reaction Wheel",
+          "description": "Planar 2-D multibody demo: a reaction wheel. Two free bodies -- a platform (I = 0.5) and a wheel (I = 2) -- are coupled only by an internal actuator torque (tau = 1). With no external anchor and no gravity, total angular momentum is conserved: the actuator spins the wheel one way while the platform recoils the other, their angular accelerations in inverse ratio to their inertias (alpha = tau / I). (Planar island: simulation only, no code generation.) ToWorkspace exports both angular speeds as W0 (platform) and W1 (wheel).\n\nLayout: the gravity-free world sits at the left; the two bodies stack in the middle joined by the relative-torque actuator; each body has a velocity sensor (axis omega) whose signal drops to its ToWorkspace sink on the right.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Planar_Reaction_Wheel_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Planar Rigid Triple Pendulum",
+          "description": "Runnable planar multibody demo stored as a native mechanical island: three uniform rigid rods are connected in series by frictionless revolute joints and released horizontally under gravity. Keeping the already-lowered island in the example avoids an interpreter-thread dependency when Run is pressed. The real-time XY Scope animates the end-point trajectory while the Scope overlays all three absolute rod angles.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Planar_Rigid_Triple_Pendulum_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "Planar Spring Pendulum",
+          "description": "Planar 2-D demo: a rigid body hangs from a fixed anchor by a 2-D spring-damper under gravity. It swings and bounces as a spring pendulum and settles at the static spring stretch. Constraints are Baumgarte-stabilised. (Planar island: simulation only.) The Scope plots the body's vertical position; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/Planar_Spring_Pendulum_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "PMOS Diode-Connected",
+          "description": "Diode-connected P-MOSFET square-law bias point.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_PMOS_Diode_Connected.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "PNP Diode-Connected",
+          "description": "Diode-connected PNP bipolar transistor bias point.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_PNP_Diode_Connected.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Quadratic Drag",
+          "description": "Mass slowed by quadratic (drag) resistance.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Quadratic_Drag.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 5
+        },
+        {
+          "title": "Ramp Current Capacitor",
+          "description": "A ramp current charging a capacitor.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_RampCurrent_Cap.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "Ramp Force Mass",
+          "description": "A ramp force on a free mass.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_RampForce_Mass.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 5
+        },
+        {
+          "title": "RC High-Pass",
+          "description": "Sine-driven RC high-pass; output taken across the resistor.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_RC_HighPass.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "RC Ladder",
+          "description": "Two-stage RC ladder low-pass: a step source feeds R1 into C1, then R2 into C2, both capacitors returned to ground. The output at C2 is a smoothed second-order response. Exercises the modified-nodal-analysis solver on a multi-node passive network. The Scope plots the C2 voltage; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_RC_Ladder.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 9
+        },
+        {
+          "title": "RC Low-Pass (AC)",
+          "description": "Sine-driven first-order RC low-pass filter.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_RC_LowPass_AC.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "RC Ramp",
+          "description": "RC circuit driven by a ramp voltage source.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_RC_Ramp.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Relative Position Two Masses",
+          "description": "Relative-position sensor across two free masses on a spring.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_RelPosition_TwoMass.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "RL Sine",
+          "description": "An RL circuit under a sine drive.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_RL_Sine.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "RL Step",
+          "description": "First-order RL circuit: the inductor current rises to V/R.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_RL_Step.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Rotational Damper",
+          "description": "Inertia coasting to rest through a rotational damper.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Rot_Damper.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "Rotational Inertia-Spring",
+          "description": "Inertia on a torsional spring released from an angle.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Rot_Inertia_Spring.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 6
+        },
+        {
+          "title": "Rotational Quadratic Drag",
+          "description": "Inertia slowed by quadratic rotational drag.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Rot_Quadratic_Drag.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 5
+        },
+        {
+          "title": "Rotational Spring-Damper",
+          "description": "Inertia on a rotational spring-damper driven by a torque.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_RotSpringDamper.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Series RLC Step",
+          "description": "Series RLC step response (R = L = C = 1): a constant voltage source drives a resistor, inductor and capacitor in series to ground. The capacitor voltage is the classic underdamped second-order step response (alpha = 1/2, omega_d = sqrt(3)/2). The Scope plots the capacitor voltage; ToWorkspace exports it.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Series_RLC_Step.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Short Circuit",
+          "description": "An ideal short ties a node to ground.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Short_Circuit.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Sine Current RC",
+          "description": "A sine current into a parallel RC.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_SineCurrent_RC.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Sine Force MSD",
+          "description": "Sine force on a mass-spring-damper.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_SineForce_MSD.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Sine Torque ISD",
+          "description": "Sine torque on an inertia-spring-damper.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_SineTorque_ISD.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 8
+        },
+        {
+          "title": "Spring-Damper Step",
+          "description": "Mass on a composite spring-damper under a constant force.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_SpringDamper_Step.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Stiff RC",
+          "description": "A stiff fast RC with a 10 ms time constant.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Stiff_RC.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 7
+        },
+        {
+          "title": "Thermal Chain",
+          "description": "A two-stage heat chain from a fixed boundary.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Thermal_Chain.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 10
+        },
+        {
+          "title": "Torsional Oscillator",
+          "description": "Two inertias coupled by torsional springs to a wall.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Torsional_Oscillator.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 10
+        },
+        {
+          "title": "Two-Capacitor Sharing",
+          "description": "Two capacitors share charge through a resistor.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_TwoCap_Sharing.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 9
+        },
+        {
+          "title": "Two-Mass Chain",
+          "description": "Two masses coupled by springs to a wall.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_TwoMass_Chain.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 10
+        },
+        {
+          "title": "VCC Source",
+          "description": "Voltage-controlled current source driving a load.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_VCC_Source.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 9
+        },
+        {
+          "title": "VCV Amplifier",
+          "description": "Voltage-controlled voltage source amplifying a divider tap.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_VCV_Amplifier.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 9
+        },
+        {
+          "title": "Wheatstone Bridge",
+          "description": "A resistive bridge; the ideal sensor reads the bridge voltage.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Wheatstone_Bridge.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 9
+        },
+        {
+          "title": "Zero Resistor Short",
+          "description": "Zero-ohm resistor (an ideal jumper) in the lower leg of a divider: a source through R1 = 10 into a R = 0 resistor to ground. The zero resistor must behave as a short, pinning the mid node to 0 V and carrying the full loop current V/R1 = 0.5 A, rather than dividing by zero. Regression guard for the resistor R -> 0 floor.",
+          "kind": "model",
+          "file": "nflow-example:/acausal/gallery/Acausal_Zero_Resistor_Short.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 9
+        }
+      ]
+    },
+    {
+      "name": "nflow:dashboard",
+      "title": "Dashboard",
+      "source": "nflow",
+      "examples": [
+        {
+          "title": "Dashboard Gallery Demo",
+          "description": "Gallery of the 20 built-in dashboard blocks",
+          "kind": "model",
+          "file": "nflow-example:/dashboard/Dashboard_Gallery_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 23
+        },
+        {
+          "title": "Dashboard Runtime Demo",
+          "description": "Interactive dashboard slider controlling a gain during simulation",
+          "kind": "model",
+          "file": "nflow-example:/dashboard/Dashboard_Runtime_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 5
+        }
+      ]
+    },
+    {
+      "name": "nflow:subsystems",
+      "title": "Subsystems",
+      "source": "nflow",
+      "examples": [
+        {
+          "title": "Conditional Subsystem Demo",
+          "description": "Conditional subsystems demo (enabled / triggered).",
+          "kind": "script",
+          "file": "nflow-example:/subsystems/Conditional_Subsystem_Demo.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        },
+        {
+          "title": "ForEach Subsystem Demo",
+          "description": "For-each subsystem demo.",
+          "kind": "script",
+          "file": "nflow-example:/subsystems/ForEach_Subsystem_Demo.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        },
+        {
+          "title": "Multirate Demo",
+          "description": "Multi-rate demo: a discrete block running slower than the base step.",
+          "kind": "script",
+          "file": "nflow-example:/subsystems/Multirate_Demo.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        }
+      ]
+    },
+    {
+      "name": "nflow:solvers",
+      "title": "Solvers",
+      "source": "nflow",
+      "examples": [
+        {
+          "title": "Constraint DAE Demo",
+          "description": "Differential-algebraic (DAE) demo: a differential state and an",
+          "kind": "script",
+          "file": "nflow-example:/solvers/Constraint_DAE_Demo.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        },
+        {
+          "title": "Linmod Trim Demo",
+          "description": "Linearization / trim demo: a second-order plant analysed with linmod and trim.",
+          "kind": "script",
+          "file": "nflow-example:/solvers/Linmod_Trim_Demo.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        },
+        {
+          "title": "ODE45 Solver Demo",
+          "description": "Variable-step ode45 demo: adaptive Dormand-Prince 5(4) vs fixed-step ode4.",
+          "kind": "script",
+          "file": "nflow-example:/solvers/ODE45_Solver_Demo.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        },
+        {
+          "title": "RC Circuit DAE Demo",
+          "description": "A charging RC circuit as a differential-algebraic (DAE) system -- the",
+          "kind": "script",
+          "file": "nflow-example:/solvers/RC_Circuit_DAE_Demo.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        }
+      ]
+    },
+    {
+      "name": "nflow:workspace",
+      "title": "Workspace",
+      "source": "nflow",
+      "examples": [
+        {
+          "title": "From Workspace Demo",
+          "description": "Companion setup for From_Workspace_Demo.nflow.",
+          "kind": "script",
+          "file": "nflow-example:/workspace/From_Workspace_Demo.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        },
+        {
+          "title": "From Workspace Demo",
+          "description": "From/To Workspace round-trip. Define the source signal in Nelson before running, e.g.  simin = [(0:0.01:10)', sin(2*pi*0.5*(0:0.01:10))'];  The From Workspace block reads 'simin', a gain of 2 is applied, and the result is written back to 'simout'.",
+          "kind": "model",
+          "file": "nflow-example:/workspace/From_Workspace_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "Nelson Function Demo",
+          "description": "User-defined function blocks. The Nelson Function block evaluates tanh(u) via the interpreter at every step (simulation only). The Expression block evaluates the restricted math expression u^2 (simulates AND generates code). Both are fed by a sine and compared on the scope.",
+          "kind": "model",
+          "file": "nflow-example:/workspace/Nelson_Function_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "To Workspace Demo",
+          "description": "To Workspace demo: a sine signal is logged to the base-workspace variable 'simout' (Structure With Time). After the run, inspect simout.time and simout.signals.values in Nelson.",
+          "kind": "model",
+          "file": "nflow-example:/workspace/To_Workspace_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 3
+        }
+      ]
+    },
+    {
+      "name": "nflow:fmi",
+      "title": "Fmi",
+      "source": "nflow",
+      "examples": [
+        {
+          "title": "Acausal RLC driven by FMU",
+          "description": "Co-simulation demo mixing an FMU with an acausal physical network. A Van der Pol oscillator (FMI 3.0 Co-Simulation FMU) produces a nonlinear signal x0 that drives a SignalVoltage source. That source feeds a series R-L-C circuit built from acausal electrical components (undirected physical connections to Ground). A VoltageSensor reads the capacitor voltage -- the damped second-order response of the circuit to the oscillator excitation. The top scope shows the FMU source signal; the bottom scope shows the circuit response; ToWorkspace exports the capacitor voltage.",
+          "kind": "model",
+          "file": "nflow-example:/fmi/Acausal_FMU_RLC_Demo.nflow",
+          "tags": [
+            "acausal"
+          ],
+          "requirements": [],
+          "blockCount": 12
+        },
+        {
+          "title": "BouncingBall FMU",
+          "description": "BouncingBall reference FMU (FMI 3.0 Co-Simulation) demo.",
+          "kind": "model",
+          "file": "nflow-example:/fmi/bouncingball_fmu.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 3
+        },
+        {
+          "title": "BouncingBall FMU (Model Exchange)",
+          "description": "BouncingBall reference FMU (FMI 3.0 Model Exchange) demo. Nelson's ode4 solver integrates the two continuous states; the floor-contact state event is located by the shared zero-crossing detection and handled by the FMU's discrete update (velocity reflected).",
+          "kind": "model",
+          "file": "nflow-example:/fmi/bouncingball_me_fmu.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 3
+        },
+        {
+          "title": "Dahlquist FMU",
+          "description": "Dahlquist reference FMU (FMI 3.0 Co-Simulation) demo.",
+          "kind": "model",
+          "file": "nflow-example:/fmi/dahlquist_fmu.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 2
+        },
+        {
+          "title": "Feedthrough FMU",
+          "description": "Feedthrough reference FMU (FMI 3.0 Co-Simulation) demo.",
+          "kind": "model",
+          "file": "nflow-example:/fmi/feedthrough_fmu.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 5
+        },
+        {
+          "title": "Fmi Cosimulation Example",
+          "description": "Import an FMI 3.0 Co-Simulation FMU and run it from Nelson.",
+          "kind": "script",
+          "file": "nflow-example:/fmi/fmi_cosimulation_example.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        },
+        {
+          "title": "FMU Wasm - Adder (C)",
+          "description": "FMI-LS-WASM Co-Simulation addition example (C). Run in NFlow WebAssembly: after the first communication step, sum = 2 + 3 = 5.",
+          "kind": "model",
+          "file": "nflow-example:/fmi/wasm/Adder_C_Wasm_FMU.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "FMU Wasm - Adder (Rust)",
+          "description": "FMI-LS-WASM Co-Simulation addition example (Rust). Run in NFlow WebAssembly: after the first communication step, sum = 2 + 3 = 5.",
+          "kind": "model",
+          "file": "nflow-example:/fmi/wasm/Adder_Rust_Wasm_FMU.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "FMU Wasm - Adder (WAT)",
+          "description": "FMI-LS-WASM Co-Simulation addition example (WAT). Run in NFlow WebAssembly: after the first communication step, sum = 2 + 3 = 5.",
+          "kind": "model",
+          "file": "nflow-example:/fmi/wasm/Adder_WAT_Wasm_FMU.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 4
+        },
+        {
+          "title": "Ssp Controlled Drivetrain",
+          "description": "Inspect a System Structure and Parameterization (SSP) archive.",
+          "kind": "script",
+          "file": "nflow-example:/fmi/ssp_controlled_drivetrain.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        },
+        {
+          "title": "Ssp Export Diagram",
+          "description": "Round-trip an SSP composition: SSP -> nflow diagram -> SSP.",
+          "kind": "script",
+          "file": "nflow-example:/fmi/ssp_export_diagram.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        },
+        {
+          "title": "Ssp Runnable Gainchain",
+          "description": "Generate a RUNNABLE SSP composition entirely with nflow, then open and",
+          "kind": "script",
+          "file": "nflow-example:/fmi/ssp_runnable_gainchain.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        },
+        {
+          "title": "Ssp2 Reference Fmus",
+          "description": "Import an SSP 2.0 system structure description and simulate it.",
+          "kind": "script",
+          "file": "nflow-example:/fmi/ssp2_reference_fmus.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        },
+        {
+          "title": "Ssp2 Signal Conditioning",
+          "description": "Import an SSP 2.0 description whose connections convert their signals.",
+          "kind": "script",
+          "file": "nflow-example:/fmi/ssp2_signal_conditioning.m",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 0
+        },
+        {
+          "title": "StateSpace FMU",
+          "description": "StateSpace reference FMU (FMI 3.0 Co-Simulation) demo.",
+          "kind": "model",
+          "file": "nflow-example:/fmi/statespace_fmu.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 3
+        },
+        {
+          "title": "VanDerPol FMU",
+          "description": "VanDerPol reference FMU (FMI 3.0 Co-Simulation) demo.",
+          "kind": "model",
+          "file": "nflow-example:/fmi/vanderpol_fmu.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 3
+        },
+        {
+          "title": "VanDerPol FMU (Model Exchange)",
+          "description": "VanDerPol reference FMU (FMI 3.0 Model Exchange) demo. The FMU exposes only the model equations; Nelson's ode4 solver integrates its two continuous states.",
+          "kind": "model",
+          "file": "nflow-example:/fmi/vanderpol_me_fmu.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 3
+        }
+      ]
+    },
+    {
+      "name": "nflow:life_sciences",
+      "title": "Life Sciences",
+      "source": "nflow",
+      "examples": [
+        {
+          "title": "Medical Ventilator - Bi-level (PC-AC) with simulated patient",
+          "description": "Bi-level (PC-AC) mechanical ventilation on a single-compartment lung. Airway pressure alternates between Pinsp and PEEP; the lung (resistance R, compliance C) responds as a first-order system, giving the decelerating inspiratory flow and the tidal volume of pressure-controlled ventilation. A periodic patient effort (Pmus) is added at each inspiration onset to emulate an assisted breath. Scopes show Pressure / Flow / Volume like a ventilator screen; the XY scope draws the dynamic pressure-volume loop. Settings: PEEP 5, Pinsp 18 cmH2O, RR 15/min, Ti 1.2 s (Width 30%), R 10 cmH2O.s/L, C 0.05 L/cmH2O (tau = R*C = 0.5 s) -> Vt ~ 0.6 L.",
+          "kind": "model",
+          "file": "nflow-example:/life_sciences/Mechanical_Ventilation_Demo.nflow",
+          "tags": [],
+          "requirements": [],
+          "blockCount": 32
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "locale": "en_US"
+}

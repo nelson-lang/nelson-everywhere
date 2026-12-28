@@ -1,0 +1,526 @@
+{
+  "id": "builtin.sink",
+  "title": "Sinks",
+  "version": "1.0.0",
+  "format": "nflow-3",
+  "metadata": {
+    "author": "Allan CORNET",
+    "created": "2026-03-21",
+    "tool": "Nelson nflow"
+  },
+  "comment": "Blocks for visualizing or exporting simulation results",
+  "license": "LGPL-3.0",
+  "builtin": true,
+  "blocks": [
+    {
+      "type": "Scope",
+      "label": "Scope",
+      "icon": "Scope.svg",
+      "phases": [
+        "INIT",
+        "AFTER_STEP"
+      ],
+      "width": 220,
+      "height": 160,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 80,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 120,
+          "side": "left"
+        }
+      ],
+      "outputs": [],
+      "defaultParams": {
+        "TMin": "",
+        "TMax": "",
+        "YMin": "",
+        "YMax": "",
+        "width": 220,
+        "height": 160,
+        "ShowTickLabels": false
+      },
+      "paramSpecs": {
+        "TMin": {
+          "kind": "expression"
+        },
+        "TMax": {
+          "kind": "expression"
+        },
+        "YMin": {
+          "kind": "expression"
+        },
+        "YMax": {
+          "kind": "expression"
+        },
+        "width": {
+          "kind": "expression"
+        },
+        "height": {
+          "kind": "expression"
+        },
+        "ShowTickLabels": {
+          "kind": "boolean"
+        }
+      },
+      "render": {
+        "type": "plot",
+        "path": "M{axisX} {axisTop} L{axisX} {axisY} L{axisRight-2} {axisY}"
+      }
+    },
+    {
+      "type": "xyScope",
+      "icon": "xyScope.svg",
+      "label": "XY Scope",
+      "phases": [
+        "INIT",
+        "AFTER_STEP"
+      ],
+      "width": 220,
+      "height": 160,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 50,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 110,
+          "side": "left"
+        }
+      ],
+      "outputs": [],
+      "defaultParams": {
+        "XMin": "",
+        "XMax": "",
+        "YMin": "",
+        "YMax": "",
+        "width": 220,
+        "height": 160,
+        "ShowTickLabels": false
+      },
+      "paramSpecs": {
+        "XMin": {
+          "kind": "expression"
+        },
+        "XMax": {
+          "kind": "expression"
+        },
+        "YMin": {
+          "kind": "expression"
+        },
+        "YMax": {
+          "kind": "expression"
+        },
+        "width": {
+          "kind": "expression"
+        },
+        "height": {
+          "kind": "expression"
+        },
+        "ShowTickLabels": {
+          "kind": "boolean"
+        }
+      },
+      "render": {
+        "type": "plot",
+        "path": "M{axisX} {axisY} L{axisRight-2} {axisTop+8}"
+      }
+    },
+    {
+      "type": "xyzScope",
+      "label": "XYZ Scope",
+      "icon": "xyzScope.svg",
+      "phases": [
+        "INIT",
+        "AFTER_STEP"
+      ],
+      "width": 220,
+      "height": 180,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 50,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 90,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 130,
+          "side": "left"
+        }
+      ],
+      "outputs": [],
+      "defaultParams": {
+        "XMin": "",
+        "XMax": "",
+        "YMin": "",
+        "YMax": "",
+        "ZMin": "",
+        "ZMax": "",
+        "width": 220,
+        "height": 180,
+        "RotationX": 30,
+        "RotationY": 45
+      },
+      "paramSpecs": {
+        "XMin": {
+          "kind": "expression"
+        },
+        "XMax": {
+          "kind": "expression"
+        },
+        "YMin": {
+          "kind": "expression"
+        },
+        "YMax": {
+          "kind": "expression"
+        },
+        "ZMin": {
+          "kind": "expression"
+        },
+        "ZMax": {
+          "kind": "expression"
+        },
+        "width": {
+          "kind": "expression"
+        },
+        "height": {
+          "kind": "expression"
+        },
+        "RotationX": {
+          "kind": "expression"
+        },
+        "RotationY": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "plot",
+        "path": "M{axisX} {axisY} L{axisRight-2} {axisY-20}"
+      }
+    },
+    {
+      "type": "ToFile",
+      "icon": "ToFile.svg",
+      "label": "Output File",
+      "phases": [],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [],
+      "defaultParams": {
+        "FileName": "output.csv"
+      },
+      "paramSpecs": {
+        "FileName": {
+          "kind": "string"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "ToFile.svg"
+      }
+    },
+    {
+      "type": "Goto",
+      "icon": "Goto.svg",
+      "label": "Goto",
+      "phases": [],
+      "width": 40,
+      "height": 40,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 20,
+          "side": "left"
+        }
+      ],
+      "outputs": [],
+      "defaultParams": {
+        "GotoTag": "A",
+        "ShowNode": true
+      },
+      "paramSpecs": {
+        "GotoTag": {
+          "kind": "string"
+        },
+        "ShowNode": {
+          "kind": "boolean"
+        }
+      },
+      "render": {
+        "type": "math",
+        "bodyClass": "nf-block",
+        "mathGroupClass": "nf-label-sink-formula",
+        "formula": "{params.GotoTag}"
+      }
+    },
+    {
+      "type": "Outport",
+      "label": "Out",
+      "icon": "Outport.svg",
+      "phases": [],
+      "width": 40,
+      "height": 24,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 12,
+          "side": "left"
+        }
+      ],
+      "outputs": [],
+      "defaultParams": {
+        "Port": 1,
+        "PortDimensions": -1,
+        "OutDataTypeStr": "Inherit: auto",
+        "SampleTime": -1,
+        "Unit": "inherit",
+        "InitialOutput": "[]",
+        "OutputWhenDisabled": "held"
+      },
+      "paramSpecs": {
+        "Port": {
+          "kind": "expression"
+        },
+        "PortDimensions": {
+          "kind": "expression"
+        },
+        "OutDataTypeStr": {
+          "kind": "string"
+        },
+        "SampleTime": {
+          "kind": "expression"
+        },
+        "Unit": {
+          "kind": "string"
+        },
+        "InitialOutput": {
+          "kind": "expression"
+        },
+        "OutputWhenDisabled": {
+          "kind": "enum",
+          "values": [
+            "held",
+            "reset"
+          ]
+        }
+      },
+      "render": {
+        "type": "math",
+        "bodyClass": "nf-block",
+        "mathGroupClass": "nf-port-formula",
+        "formula": "{params.Port}"
+      }
+    },
+    {
+      "type": "Display",
+      "icon": "Display.svg",
+      "label": "Display",
+      "phases": [
+        "INIT",
+        "AFTER_STEP"
+      ],
+      "width": 120,
+      "height": 60,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 30,
+          "side": "left"
+        }
+      ],
+      "outputs": [],
+      "defaultParams": {
+        "Label": "Display",
+        "Format": "short",
+        "Decimation": 1,
+        "Floating": false
+      },
+      "paramSpecs": {
+        "Label": {
+          "kind": "string"
+        },
+        "Format": {
+          "kind": "enum",
+          "values": [
+            "short",
+            "long",
+            "short_e",
+            "long_e",
+            "bank",
+            "hex",
+            "binary",
+            "decimal",
+            "octal"
+          ]
+        },
+        "Decimation": {
+          "kind": "expression"
+        },
+        "Floating": {
+          "kind": "boolean"
+        }
+      },
+      "render": {
+        "type": "math",
+        "bodyClass": "nf-block",
+        "mathGroupClass": "nf-display-formula",
+        "formula": "\\mathsf{Disp}"
+      }
+    },
+    {
+      "type": "ToWorkspace",
+      "label": "To Workspace",
+      "icon": "ToWorkspace.svg",
+      "phases": [
+        "INIT",
+        "AFTER_STEP"
+      ],
+      "width": 80,
+      "height": 48,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 24,
+          "side": "left"
+        }
+      ],
+      "outputs": [],
+      "defaultParams": {
+        "VariableName": "simout",
+        "MaxDataPoints": "inf",
+        "Decimation": 1,
+        "SaveFormat": "Structure With Time",
+        "SampleTime": "-1"
+      },
+      "paramSpecs": {
+        "VariableName": {
+          "kind": "string"
+        },
+        "MaxDataPoints": {
+          "kind": "expression"
+        },
+        "Decimation": {
+          "kind": "expression"
+        },
+        "SaveFormat": {
+          "kind": "enum",
+          "values": [
+            "Structure With Time",
+            "Structure",
+            "Array"
+          ]
+        },
+        "SampleTime": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "math",
+        "formula": "\\mathtt{{params.VariableName}}",
+        "textSize": 14
+      }
+    },
+    {
+      "type": "Terminator",
+      "label": "Terminator",
+      "icon": "Terminator.svg",
+      "phases": [],
+      "width": 40,
+      "height": 40,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 20,
+          "side": "left"
+        }
+      ],
+      "outputs": [],
+      "defaultParams": {},
+      "paramSpecs": {},
+      "render": {
+        "type": "image",
+        "src": "exports/Terminator.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 40,
+        "height": 40
+      }
+    },
+    {
+      "type": "Stop",
+      "label": "Stop",
+      "icon": "Stop.svg",
+      "phases": [
+        "AFTER_STEP"
+      ],
+      "width": 40,
+      "height": 40,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 20,
+          "side": "left"
+        }
+      ],
+      "outputs": [],
+      "defaultParams": {},
+      "paramSpecs": {}
+    },
+    {
+      "type": "Assertion",
+      "label": "Assertion",
+      "icon": "Assertion.svg",
+      "phases": [
+        "INIT",
+        "AFTER_STEP"
+      ],
+      "width": 60,
+      "height": 60,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 30,
+          "side": "left"
+        }
+      ],
+      "outputs": [],
+      "defaultParams": {
+        "Enabled": true,
+        "StopWhenAssertionFail": true
+      },
+      "paramSpecs": {
+        "Enabled": {
+          "kind": "boolean"
+        },
+        "StopWhenAssertionFail": {
+          "kind": "boolean"
+        }
+      }
+    }
+  ]
+}

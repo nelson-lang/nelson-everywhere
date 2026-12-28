@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "file": "convex_hull.m",
+      "title": {
+        "en_US": "Convex hull of a point set",
+        "fr_FR": "Enveloppe convexe d'un nuage de points"
+      },
+      "description": {
+        "en_US": "Compute and display the boundary enclosing planar samples.",
+        "fr_FR": "Calculer et afficher la frontière qui entoure des échantillons plans."
+      },
+      "tags": [
+        "geometry",
+        "points"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    },
+    {
+      "file": "scattered_data_interpolation.m",
+      "title": {
+        "en_US": "Scattered data interpolation",
+        "fr_FR": "Interpolation de données dispersées"
+      },
+      "description": {
+        "en_US": "Connect Delaunay triangulation, Voronoi cells and gridded interpolation in one workflow.",
+        "fr_FR": "Enchaîner triangulation de Delaunay, cellules de Voronoï et interpolation sur une grille."
+      },
+      "tags": [
+        "geometry",
+        "delaunay",
+        "voronoi",
+        "interpolation"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    },
+    {
+      "file": "lloyd_relaxation.m",
+      "title": {
+        "en_US": "Lloyd relaxation mosaic",
+        "fr_FR": "Mosaïque par relaxation de Lloyd"
+      },
+      "description": {
+        "en_US": "Relax random seeds with repeated voronoin plus polygon-centroid steps until the Voronoi cells settle into an even, honeycomb-like centroidal mosaic.",
+        "fr_FR": "Relaxer des germes aléatoires par étapes répétées de voronoin et de centroïdes de polygones jusqu'à ce que les cellules de Voronoï forment une mosaïque centroïdale régulière en nid d'abeilles."
+      },
+      "tags": [
+        "animation",
+        "voronoi",
+        "relaxation"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    }
+  ]
+}

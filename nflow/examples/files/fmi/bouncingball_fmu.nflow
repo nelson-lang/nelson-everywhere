@@ -1,0 +1,88 @@
+{
+  "version": "1.0.0",
+  "format": "nflow-3",
+  "metadata": {
+    "author": "Allan CORNET",
+    "created": "2026-08-01",
+    "tool": "Nelson nflow"
+  },
+  "license": "LGPL-3.0",
+  "comments": "BouncingBall reference FMU (FMI 3.0 Co-Simulation) demo.",
+  "name": "BouncingBall FMU",
+  "blocks": [
+    {
+      "id": "fmu1",
+      "type": "fmu",
+      "x": 120,
+      "y": 228,
+      "rotation": 0,
+      "inputs": 0,
+      "outputs": 2,
+      "params": {
+        "path": "nflow-example:/fmi/BouncingBall.fmu",
+        "numInputs": 0,
+        "numOutputs": 2,
+        "inputNames": [],
+        "outputNames": [
+          "h",
+          "v"
+        ]
+      }
+    },
+    {
+      "id": "scope1",
+      "type": "Scope",
+      "x": 336,
+      "y": 120,
+      "rotation": 0,
+      "inputs": 1,
+      "outputs": 0,
+      "params": {
+        "TMin": "",
+        "TMax": "",
+        "YMin": "",
+        "YMax": "",
+        "width": 220,
+        "height": 160,
+        "ShowTickLabels": false
+      }
+    },
+    {
+      "id": "scope2",
+      "type": "Scope",
+      "x": 336,
+      "y": 320,
+      "rotation": 0,
+      "inputs": 1,
+      "outputs": 0,
+      "params": {
+        "TMin": "",
+        "TMax": "",
+        "YMin": "",
+        "YMax": "",
+        "width": 220,
+        "height": 160,
+        "ShowTickLabels": false
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": "fmu1",
+      "fromIndex": 0,
+      "to": "scope1",
+      "toIndex": 0
+    },
+    {
+      "from": "fmu1",
+      "fromIndex": 1,
+      "to": "scope2",
+      "toIndex": 0
+    }
+  ],
+  "variables": "",
+  "runtime": 3,
+  "sampleTime": 0.01,
+  "autoRoute": true,
+  "locked": false
+}

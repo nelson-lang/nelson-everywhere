@@ -1,0 +1,497 @@
+{
+  "id": "builtin.nonlinear",
+  "title": "Non-Linear",
+  "version": "1.0.0",
+  "format": "nflow-3",
+  "metadata": {
+    "author": "Allan CORNET",
+    "created": "2026-03-21",
+    "tool": "Nelson nflow"
+  },
+  "comment": "Blocks for non-linearities",
+  "license": "LGPL-3.0",
+  "builtin": true,
+  "blocks": [
+    {
+      "type": "Saturate",
+      "icon": "Saturate.svg",
+      "label": "Saturation",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "LowerLimit": -1,
+        "UpperLimit": 1
+      },
+      "paramSpecs": {
+        "LowerLimit": {
+          "kind": "expression"
+        },
+        "UpperLimit": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "Saturate.svg"
+      }
+    },
+    {
+      "type": "Relay",
+      "label": "Relay",
+      "icon": "Relay.svg",
+      "phases": [
+        "INIT",
+        "OUTPUT",
+        "UPDATE"
+      ],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "OnSwitchValue": "eps",
+        "OffSwitchValue": "eps",
+        "OnOutputValue": 1,
+        "OffOutputValue": 0
+      },
+      "paramSpecs": {
+        "OnSwitchValue": {
+          "kind": "expression"
+        },
+        "OffSwitchValue": {
+          "kind": "expression"
+        },
+        "OnOutputValue": {
+          "kind": "expression"
+        },
+        "OffOutputValue": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "Relay.svg"
+      }
+    },
+    {
+      "type": "RateLimiter",
+      "label": "Rate Lim.",
+      "icon": "RateLimiter.svg",
+      "phases": [
+        "INIT",
+        "OUTPUT",
+        "UPDATE"
+      ],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "RisingSlewLimit": 1,
+        "FallingSlewLimit": 1
+      },
+      "paramSpecs": {
+        "RisingSlewLimit": {
+          "kind": "expression"
+        },
+        "FallingSlewLimit": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "RateLimiter.svg"
+      }
+    },
+    {
+      "type": "RateLimiterDynamic",
+      "label": "Rate Limiter Dynamic",
+      "icon": "RateLimiterDynamic.svg",
+      "phases": [
+        "INIT",
+        "ALGEBRAIC",
+        "UPDATE"
+      ],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 20,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 60,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {},
+      "paramSpecs": {}
+    },
+    {
+      "type": "Backlash",
+      "label": "Backlash",
+      "icon": "Backlash.svg",
+      "phases": [
+        "INIT",
+        "OUTPUT",
+        "UPDATE"
+      ],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "BacklashWidth": 1
+      },
+      "paramSpecs": {
+        "BacklashWidth": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "Backlash.svg"
+      }
+    },
+    {
+      "type": "DeadZone",
+      "label": "Dead Zone",
+      "icon": "DeadZone.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "LowerValue": -1,
+        "UpperValue": 1
+      },
+      "paramSpecs": {
+        "LowerValue": {
+          "kind": "expression"
+        },
+        "UpperValue": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "DeadZone.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80
+      }
+    },
+    {
+      "type": "Quantizer",
+      "label": "Quantizer",
+      "icon": "Quantizer.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "QuantizationInterval": 1
+      },
+      "paramSpecs": {
+        "QuantizationInterval": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "Quantizer.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80
+      }
+    },
+    {
+      "type": "HitCross",
+      "icon": "HitCross.svg",
+      "label": "Hit Crossing",
+      "phases": [
+        "INIT",
+        "OUTPUT",
+        "UPDATE"
+      ],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "HitCrossingOffset": 0,
+        "HitCrossingDirection": "either"
+      },
+      "paramSpecs": {
+        "HitCrossingOffset": {
+          "kind": "expression"
+        },
+        "HitCrossingDirection": {
+          "kind": "enum",
+          "values": [
+            "rising",
+            "falling",
+            "either"
+          ]
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "HitCross.svg"
+      }
+    },
+    {
+      "type": "CoulombicandViscousFriction",
+      "label": "Coulomb & Viscous Friction",
+      "icon": "CoulombicandViscousFriction.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "Gain": 1,
+        "Offset": 1
+      },
+      "paramSpecs": {
+        "Gain": {
+          "kind": "expression"
+        },
+        "Offset": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "CoulombicandViscousFriction.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80
+      }
+    },
+    {
+      "type": "SaturationDynamic",
+      "label": "Saturation Dynamic",
+      "icon": "SaturationDynamic.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 20,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 60,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {},
+      "paramSpecs": {},
+      "render": {
+        "type": "image",
+        "src": "exports/SaturationDynamic.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80
+      }
+    },
+    {
+      "type": "DeadZoneDynamic",
+      "label": "Dead Zone Dynamic",
+      "icon": "DeadZoneDynamic.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 80,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 20,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 60,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 80,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {},
+      "paramSpecs": {},
+      "render": {
+        "type": "image",
+        "src": "exports/DeadZoneDynamic.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 80,
+        "height": 80
+      }
+    }
+  ]
+}

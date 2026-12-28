@@ -1,0 +1,325 @@
+{
+  "id": "builtin.lookup",
+  "title": "Lookup Tables",
+  "version": "0.1.0",
+  "format": "nflow-3",
+  "builtin": true,
+  "blocks": [
+    {
+      "type": "Lookup_n-D",
+      "label": "n-D Lookup Table",
+      "icon": "Lookup_n-D.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 90,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 30,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 50,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 90,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "NumberOfTableDimensions": 2,
+        "BreakpointsForDimension1": [
+          1,
+          2,
+          3
+        ],
+        "BreakpointsForDimension2": [
+          1,
+          2,
+          3
+        ],
+        "Table": [
+          4,
+          5,
+          6,
+          5,
+          7,
+          8,
+          6,
+          8,
+          10
+        ],
+        "InterpMethod": "Linear point-slope",
+        "ExtrapMethod": "Linear"
+      },
+      "paramSpecs": {
+        "NumberOfTableDimensions": {
+          "kind": "expression"
+        },
+        "BreakpointsForDimension1": {
+          "kind": "expression"
+        },
+        "BreakpointsForDimension2": {
+          "kind": "expression"
+        },
+        "Table": {
+          "kind": "expression"
+        },
+        "InterpMethod": {
+          "kind": "enum",
+          "values": [
+            "Flat",
+            "Nearest",
+            "Linear point-slope",
+            "Linear Lagrange",
+            "Cubic spline",
+            "Akima spline"
+          ]
+        },
+        "ExtrapMethod": {
+          "kind": "enum",
+          "values": [
+            "Clip",
+            "Linear",
+            "Cubic spline",
+            "Akima spline"
+          ]
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "exports/Lookup_n-D.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 90,
+        "height": 80
+      }
+    },
+    {
+      "type": "LookupNDDirect",
+      "label": "Direct Lookup Table (n-D)",
+      "icon": "LookupNDDirect.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 90,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 30,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 50,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 90,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "NumberOfTableDimensions": 2,
+        "TableDimensions": [
+          2,
+          3
+        ],
+        "Table": [
+          0,
+          1,
+          10,
+          11,
+          20,
+          21
+        ]
+      },
+      "paramSpecs": {
+        "NumberOfTableDimensions": {
+          "kind": "expression"
+        },
+        "TableDimensions": {
+          "kind": "expression"
+        },
+        "Table": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "exports/LookupNDDirect.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 90,
+        "height": 80
+      }
+    },
+    {
+      "type": "PreLookup",
+      "label": "Prelookup",
+      "icon": "PreLookup.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 90,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 90,
+          "y": 30,
+          "side": "right"
+        },
+        {
+          "x": 90,
+          "y": 50,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "BreakpointsForDimension1": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "paramSpecs": {
+        "BreakpointsForDimension1": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "exports/PreLookup.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 90,
+        "height": 80
+      }
+    },
+    {
+      "type": "Interpolation_n-D",
+      "label": "Interpolation Using Prelookup",
+      "icon": "Interpolation_n-D.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 90,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 30,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 50,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 90,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {
+        "Table": [
+          0,
+          1,
+          4,
+          9,
+          16
+        ]
+      },
+      "paramSpecs": {
+        "Table": {
+          "kind": "expression"
+        }
+      },
+      "render": {
+        "type": "image",
+        "src": "exports/Interpolation_n-D.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 90,
+        "height": 80
+      }
+    },
+    {
+      "type": "LookupTableDynamic",
+      "label": "Lookup Table Dynamic",
+      "icon": "LookupTableDynamic.svg",
+      "phases": [
+        "ALGEBRAIC"
+      ],
+      "width": 90,
+      "height": 80,
+      "inputs": [
+        {
+          "x": 0,
+          "y": 20,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "side": "left"
+        },
+        {
+          "x": 0,
+          "y": 60,
+          "side": "left"
+        }
+      ],
+      "outputs": [
+        {
+          "x": 90,
+          "y": 40,
+          "side": "right"
+        }
+      ],
+      "defaultParams": {},
+      "paramSpecs": {},
+      "render": {
+        "type": "image",
+        "src": "exports/LookupTableDynamic.svg",
+        "svgMode": "element",
+        "preserveAspectRatio": "none",
+        "x": 0,
+        "y": 0,
+        "width": 90,
+        "height": 80
+      }
+    }
+  ]
+}

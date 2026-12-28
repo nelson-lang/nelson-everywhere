@@ -1,0 +1,303 @@
+{
+  "version": "1.0.0",
+  "format": "nflow-3",
+  "metadata": {
+    "author": "",
+    "created": "2026-05-25",
+    "tool": "Nelson nflow"
+  },
+  "license": "",
+  "comments": "Logic Gates Demo - AND, OR, XOR, NOT with constant inputs and scope outputs",
+  "name": "Logic Gates Demo",
+  "blocks": [
+    {
+      "id": "and_gate",
+      "type": "Logic",
+      "x": 220,
+      "y": 110,
+      "rotation": 0,
+      "params": {
+        "Operator": "AND"
+      }
+    },
+    {
+      "id": "and_scope",
+      "type": "Scope",
+      "x": 380,
+      "y": 60,
+      "rotation": 0,
+      "params": {
+        "TMin": "",
+        "TMax": "",
+        "YMin": -0.2,
+        "YMax": 1.5,
+        "width": 260,
+        "height": 180,
+        "ShowTickLabels": false
+      }
+    },
+    {
+      "id": "or_gate",
+      "type": "Logic",
+      "x": 220,
+      "y": 370,
+      "rotation": 0,
+      "params": {
+        "Operator": "OR"
+      }
+    },
+    {
+      "id": "or_scope",
+      "type": "Scope",
+      "x": 380,
+      "y": 320,
+      "rotation": 0,
+      "params": {
+        "TMin": "",
+        "TMax": "",
+        "YMin": -0.2,
+        "YMax": 1.5,
+        "width": 260,
+        "height": 180,
+        "ShowTickLabels": false
+      }
+    },
+    {
+      "id": "xor_gate",
+      "type": "Logic",
+      "x": 220,
+      "y": 630,
+      "rotation": 0,
+      "params": {
+        "Operator": "XOR"
+      }
+    },
+    {
+      "id": "xor_scope",
+      "type": "Scope",
+      "x": 380,
+      "y": 580,
+      "rotation": 0,
+      "params": {
+        "TMin": "",
+        "TMax": "",
+        "YMin": -0.2,
+        "YMax": 1.5,
+        "width": 260,
+        "height": 180,
+        "ShowTickLabels": false
+      }
+    },
+    {
+      "id": "not_gate",
+      "type": "Logic",
+      "x": 220,
+      "y": 890,
+      "rotation": 0,
+      "params": {
+        "Operator": "NOT"
+      }
+    },
+    {
+      "id": "not_scope",
+      "type": "Scope",
+      "x": 380,
+      "y": 840,
+      "rotation": 0,
+      "params": {
+        "TMin": "",
+        "TMax": "",
+        "YMin": -0.2,
+        "YMax": 1.5,
+        "width": 260,
+        "height": 180,
+        "ShowTickLabels": false
+      }
+    },
+    {
+      "id": "b2",
+      "type": "ManualSwitch",
+      "x": 60,
+      "y": 85,
+      "rotation": 0,
+      "params": {
+        "State": 1,
+        "OnLabel": "ON",
+        "OffLabel": "OFF",
+        "OnValue": 1,
+        "OffValue": 0,
+        "width": 80,
+        "height": 50
+      }
+    },
+    {
+      "id": "b3",
+      "type": "ManualSwitch",
+      "x": 60,
+      "y": 175,
+      "rotation": 0,
+      "params": {
+        "State": 1,
+        "OnLabel": "ON",
+        "OffLabel": "OFF",
+        "OnValue": 1,
+        "OffValue": 0,
+        "width": 80,
+        "height": 50
+      }
+    },
+    {
+      "id": "b4",
+      "type": "ManualSwitch",
+      "x": 60,
+      "y": 435,
+      "rotation": 0,
+      "params": {
+        "State": 1,
+        "OnLabel": "ON",
+        "OffLabel": "OFF",
+        "OnValue": 1,
+        "OffValue": 0,
+        "width": 80,
+        "height": 50
+      }
+    },
+    {
+      "id": "b5",
+      "type": "ManualSwitch",
+      "x": 60,
+      "y": 345,
+      "rotation": 0,
+      "params": {
+        "State": 1,
+        "OnLabel": "ON",
+        "OffLabel": "OFF",
+        "OnValue": 1,
+        "OffValue": 0,
+        "width": 80,
+        "height": 50
+      }
+    },
+    {
+      "id": "b6",
+      "type": "ManualSwitch",
+      "x": 60,
+      "y": 605,
+      "rotation": 0,
+      "params": {
+        "State": 1,
+        "OnLabel": "ON",
+        "OffLabel": "OFF",
+        "OnValue": 1,
+        "OffValue": 0,
+        "width": 80,
+        "height": 50
+      }
+    },
+    {
+      "id": "b7",
+      "type": "ManualSwitch",
+      "x": 60,
+      "y": 695,
+      "rotation": 0,
+      "params": {
+        "State": 1,
+        "OnLabel": "ON",
+        "OffLabel": "OFF",
+        "OnValue": 1,
+        "OffValue": 0,
+        "width": 80,
+        "height": 50
+      }
+    },
+    {
+      "id": "b8",
+      "type": "ManualSwitch",
+      "x": 60,
+      "y": 905,
+      "rotation": 0,
+      "params": {
+        "State": 1,
+        "OnLabel": "ON",
+        "OffLabel": "OFF",
+        "OnValue": 1,
+        "OffValue": 0,
+        "width": 80,
+        "height": 50
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": "and_gate",
+      "to": "and_scope",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "or_gate",
+      "to": "or_scope",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "xor_gate",
+      "to": "xor_scope",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "not_gate",
+      "to": "not_scope",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "b2",
+      "to": "and_gate",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "b3",
+      "to": "and_gate",
+      "fromIndex": 0,
+      "toIndex": 1
+    },
+    {
+      "from": "b5",
+      "to": "or_gate",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "b4",
+      "to": "or_gate",
+      "fromIndex": 0,
+      "toIndex": 1
+    },
+    {
+      "from": "b6",
+      "to": "xor_gate",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "b8",
+      "to": "not_gate",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "b7",
+      "to": "xor_gate",
+      "fromIndex": 0,
+      "toIndex": 1
+    }
+  ],
+  "variables": "",
+  "runtime": 10,
+  "sampleTime": 0.01,
+  "autoRoute": true,
+  "locked": false
+}

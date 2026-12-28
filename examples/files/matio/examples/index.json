@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "file": "mat_file_roundtrip.m",
+      "title": {
+        "en_US": "MAT file round trip",
+        "fr_FR": "Aller-retour d'un fichier MAT"
+      },
+      "description": {
+        "en_US": "Save selected variables to a temporary data file and reload them.",
+        "fr_FR": "Enregistrer des variables choisies dans un fichier de données temporaire et les recharger."
+      },
+      "tags": [
+        "mat-file",
+        "workspace"
+      ],
+      "requirements": []
+    },
+    {
+      "file": "orbit_replay.m",
+      "title": {
+        "en_US": "MAT-file orbit replay",
+        "fr_FR": "Rejeu d'orbite depuis un MAT-file"
+      },
+      "description": {
+        "en_US": "Save a precessing three-dimensional rose orbit to a MAT-file, load it back with loadmat and replay it as a rotating comet trail.",
+        "fr_FR": "Enregistrer une orbite en rosace tridimensionnelle en précession dans un fichier MAT, la recharger avec loadmat et la rejouer comme une traînée de comète en rotation."
+      },
+      "tags": [
+        "animation",
+        "mat-file",
+        "3d"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    }
+  ]
+}

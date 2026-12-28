@@ -1,0 +1,2399 @@
+{
+  "groups": [
+    {
+      "name": "ai",
+      "title": "ai",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "AI curve designer",
+          "description": "Ask a local AI model for Lissajous frequencies with aiask and animate the curve it designs, falling back to default parameters when no model is reachable.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "ai",
+            "interactive"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/ai/examples/ai_curve_designer.m"
+        }
+      ]
+    },
+    {
+      "name": "audio",
+      "title": "audio",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Play a generated stereo tone",
+          "description": "Synthesize a short stereo tone, plot its waveform and play it through the available audio backend.",
+          "kind": "script",
+          "tags": [
+            "audio",
+            "synthesis",
+            "beginner"
+          ],
+          "requirements": [
+            "audio-output"
+          ],
+          "file": "/modules/audio/examples/play_generated_tone.m"
+        },
+        {
+          "title": "Play a WAV file",
+          "description": "Load and play a bundled waveform.",
+          "kind": "script",
+          "tags": [
+            "audio",
+            "beginner"
+          ],
+          "requirements": [
+            "audio-output"
+          ],
+          "file": "/modules/audio/examples/play_wav.m"
+        },
+        {
+          "title": "Polyphonic synthesizer piano",
+          "description": "Play a three-octave neon keyboard with six live-synthesised instruments, ADSR knobs, oscilloscope, spectrum, recorder and a player piano.",
+          "kind": "script",
+          "tags": [
+            "audio",
+            "synthesis",
+            "gui",
+            "realtime"
+          ],
+          "requirements": [
+            "gui",
+            "audio-output"
+          ],
+          "file": "/modules/audio/examples/synth_piano/synth_piano.m"
+        }
+      ]
+    },
+    {
+      "name": "categorical",
+      "title": "categorical",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Summarize categorical labels",
+          "description": "Encode repeated labels and count each category.",
+          "kind": "script",
+          "tags": [
+            "categorical",
+            "summary"
+          ],
+          "requirements": [],
+          "file": "/modules/categorical/examples/categorical_summary.m"
+        },
+        {
+          "title": "Weather category distribution",
+          "description": "Sample a weather mix whose proportions drift over time into a categorical array and animate each category count with the == operator.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "categorical",
+            "distribution"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/categorical/examples/category_distribution.m"
+        }
+      ]
+    },
+    {
+      "name": "control_system",
+      "title": "control system",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Time-domain response",
+          "description": "Plot the step response of a stable second-order model.",
+          "kind": "script",
+          "tags": [
+            "control",
+            "time-response"
+          ],
+          "requirements": [
+            "control-system",
+            "plots"
+          ],
+          "file": "/modules/control_system/examples/step_response.m"
+        },
+        {
+          "title": "Frequency-domain response",
+          "description": "Inspect gain and phase across frequency for a low-pass model.",
+          "kind": "script",
+          "tags": [
+            "control",
+            "frequency-response"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/control_system/examples/frequency_response.m"
+        },
+        {
+          "title": "Ball-on-plate LQR tracking",
+          "description": "Design a state-feedback controller, integrate a rolling-ball plate model and animate the ball, reference path and actuator linkages.",
+          "kind": "script",
+          "tags": [
+            "control",
+            "lqr",
+            "state-feedback",
+            "ode45",
+            "animation"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/control_system/examples/ball_on_plate_lqr.m"
+        },
+        {
+          "title": "Filtered PID closed loop",
+          "description": "Build a filtered PID controller, close the feedback loop and inspect stability and tracking.",
+          "kind": "script",
+          "tags": [
+            "control",
+            "pid",
+            "feedback",
+            "step-response"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/control_system/examples/pid_closed_loop.m"
+        }
+      ]
+    },
+    {
+      "name": "core",
+      "title": "core",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Workspace basics",
+          "description": "Create an array, transform it and display a concise result.",
+          "kind": "script",
+          "tags": [
+            "beginner",
+            "workspace"
+          ],
+          "requirements": [],
+          "file": "/modules/core/examples/workspace_basics.m"
+        },
+        {
+          "title": "SHA-256 avalanche",
+          "description": "Hash a changing message with sha256 and draw the 256-bit digest as a grid, highlighting how a tiny input change flips about half of the output bits.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "sha256",
+            "hashing"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/core/examples/sha256_avalanche.m"
+        }
+      ]
+    },
+    {
+      "name": "data_analysis",
+      "title": "data analysis",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Clean a measurement series",
+          "description": "Interpolate missing values and compute a moving average.",
+          "kind": "script",
+          "tags": [
+            "data-cleaning",
+            "missing-data"
+          ],
+          "requirements": [],
+          "file": "/modules/data_analysis/examples/clean_measurements.m"
+        },
+        {
+          "title": "Group observations",
+          "description": "Count table rows by category and display a compact summary.",
+          "kind": "script",
+          "tags": [
+            "grouping",
+            "table"
+          ],
+          "requirements": [],
+          "file": "/modules/data_analysis/examples/group_observations.m"
+        },
+        {
+          "title": "Live ECG oscilloscope",
+          "description": "Scroll a noisy synthetic ECG across the screen, smooth it with movmean and detect the heartbeats in real time with islocalmax, reading out the heart rate.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "signal",
+            "movmean",
+            "realtime"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/data_analysis/examples/live_oscilloscope.m"
+        }
+      ]
+    },
+    {
+      "name": "data_structures",
+      "title": "data structures",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Organize heterogeneous records",
+          "description": "Store named sample arrays in a structure collection.",
+          "kind": "script",
+          "tags": [
+            "struct",
+            "data"
+          ],
+          "requirements": [],
+          "file": "/modules/data_structures/examples/organize_records.m"
+        }
+      ]
+    },
+    {
+      "name": "dictionary",
+      "title": "dictionary",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Key-value lookup",
+          "description": "Create a dictionary and retrieve a value by its key.",
+          "kind": "script",
+          "tags": [
+            "dictionary",
+            "data"
+          ],
+          "requirements": [],
+          "file": "/modules/dictionary/examples/dictionary_lookup.m"
+        },
+        {
+          "title": "Memoized Collatz stopping times",
+          "description": "Resolve Collatz stopping times while a dictionary memoizes every number and orbit intermediate it visits, revealing the banded scatter as the cache grows.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "dictionary",
+            "memoization"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/dictionary/examples/memoized_collatz.m"
+        }
+      ]
+    },
+    {
+      "name": "elementary_functions",
+      "title": "elementary functions",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Classic test matrices",
+          "description": "Construct Hilbert, Pascal and magic matrices and inspect their numerical properties.",
+          "kind": "script",
+          "tags": [
+            "matrices",
+            "conditioning",
+            "gallery"
+          ],
+          "requirements": [],
+          "file": "/modules/elementary_functions/examples/classic_test_matrices.m"
+        },
+        {
+          "title": "Pascal to Sierpinski",
+          "description": "Grow the lower-triangular Pascal matrix from pascal() and colour its odd binomial coefficients to reveal the Sierpinski gasket emerging from the parity pattern.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "pascal",
+            "fractal"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/elementary_functions/examples/pascal_sierpinski.m"
+        }
+      ]
+    },
+    {
+      "name": "elementary_mathematics",
+      "title": "elementary mathematics",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Matrix arithmetic",
+          "description": "Compare matrix multiplication with element-wise operations.",
+          "kind": "script",
+          "tags": [
+            "beginner",
+            "matrices"
+          ],
+          "requirements": [],
+          "file": "/modules/elementary_mathematics/examples/matrix_arithmetic.m"
+        },
+        {
+          "title": "Modular multiplication circle",
+          "description": "Join point i to point (k*i mod n) around a circle and sweep the multiplier k to grow cardioid and nephroid envelopes from pure modular arithmetic.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "modular",
+            "curves"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/elementary_mathematics/examples/modular_multiplication_circle.m"
+        }
+      ]
+    },
+    {
+      "name": "fftw",
+      "title": "fftw",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Two-dimensional Fourier transform",
+          "description": "Reveal the directional frequency content of a synthetic image.",
+          "kind": "script",
+          "tags": [
+            "fft2",
+            "image",
+            "spectrum"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/fftw/examples/two_dimensional_fft.m"
+        },
+        {
+          "title": "FFT image compression",
+          "description": "Keep only the strongest fft2 coefficients of an image and rebuild it with ifft2, sweeping the kept fraction live from a blurry sketch to a perfect reconstruction.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "fft2",
+            "compression"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/fftw/examples/fft_compression.m"
+        }
+      ]
+    },
+    {
+      "name": "file_archiver",
+      "title": "file archiver",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Create and extract an archive",
+          "description": "Package a temporary text file and extract it to another temporary folder.",
+          "kind": "script",
+          "tags": [
+            "zip",
+            "files"
+          ],
+          "requirements": [],
+          "file": "/modules/file_archiver/examples/create_archive.m"
+        }
+      ]
+    },
+    {
+      "name": "files_folders_functions",
+      "title": "files folders functions",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Work with temporary files",
+          "description": "Create, read and clean up a text file under the temporary directory.",
+          "kind": "script",
+          "tags": [
+            "files",
+            "folders"
+          ],
+          "requirements": [],
+          "file": "/modules/files_folders_functions/examples/temporary_files.m"
+        }
+      ]
+    },
+    {
+      "name": "function_handle",
+      "title": "function handle",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Parameterized function handle",
+          "description": "Capture coefficients in a function handle and pass it to a numerical algorithm.",
+          "kind": "script",
+          "tags": [
+            "function-handle",
+            "closure",
+            "parameters"
+          ],
+          "requirements": [],
+          "file": "/modules/function_handle/examples/parameterized_function.m"
+        },
+        {
+          "title": "Function handle explorer",
+          "description": "Turn plain text expressions into callable handles with str2func, then animate a sweeping parameter and label each curve with func2str.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "function-handle",
+            "str2func"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/function_handle/examples/function_explorer.m"
+        }
+      ]
+    },
+    {
+      "name": "geometry",
+      "title": "geometry",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Convex hull of a point set",
+          "description": "Compute and display the boundary enclosing planar samples.",
+          "kind": "script",
+          "tags": [
+            "geometry",
+            "points"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/geometry/examples/convex_hull.m"
+        },
+        {
+          "title": "Scattered data interpolation",
+          "description": "Connect Delaunay triangulation, Voronoi cells and gridded interpolation in one workflow.",
+          "kind": "script",
+          "tags": [
+            "geometry",
+            "delaunay",
+            "voronoi",
+            "interpolation"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/geometry/examples/scattered_data_interpolation.m"
+        },
+        {
+          "title": "Lloyd relaxation mosaic",
+          "description": "Relax random seeds with repeated voronoin plus polygon-centroid steps until the Voronoi cells settle into an even, honeycomb-like centroidal mosaic.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "voronoi",
+            "relaxation"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/geometry/examples/lloyd_relaxation.m"
+        }
+      ]
+    },
+    {
+      "name": "gpu_engine",
+      "title": "gpu engine",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "GPU cellular automaton",
+          "description": "Animate a cellular automaton whose state evolves on a gpuArray when a device is available.",
+          "kind": "script",
+          "tags": [
+            "gpu",
+            "gpuArray",
+            "animation",
+            "simulation"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/gpu_engine/examples/gpu_cellular_automaton.m"
+        },
+        {
+          "title": "Mandelbrot zoom on the GPU",
+          "description": "Zoom into the Mandelbrot set with the escape-time iteration running on a gpuArray, which here computes each deep-zoom frame about sixty times faster than the CPU.",
+          "kind": "script",
+          "tags": [
+            "gpu",
+            "gpuArray",
+            "fractal",
+            "animation",
+            "audio"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/gpu_engine/examples/mandelbrot_gpu.m"
+        },
+        {
+          "title": "3-D scene drawn by a WGSL kernel",
+          "description": "Render liquid-metal blobs above a mirror floor in real time: a hand-written WGSL kernel marches one ray per pixel, with soft shadows and reflections, and receives the time through setConstantMemory.",
+          "kind": "script",
+          "tags": [
+            "gpu",
+            "gpuArray",
+            "WGSL",
+            "shader",
+            "animation"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/gpu_engine/examples/gpu_raymarching_shader.m"
+        },
+        {
+          "title": "Turing patterns on the GPU",
+          "description": "Grow spots, stripes, mazes and dividing cells with the Gray-Scott reaction-diffusion model on a gpuArray grid, about ten times faster than the CPU.",
+          "kind": "script",
+          "tags": [
+            "gpu",
+            "gpuArray",
+            "simulation",
+            "animation",
+            "fusion"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/gpu_engine/examples/gpu_turing_patterns.m"
+        },
+        {
+          "title": "Sparse race: GPU versus CPU",
+          "description": "Solve the electric potential around charged disks, a sparse system of several hundred thousand unknowns, with the same conjugate gradient code on a sparse gpuArray and on the host, and watch both converge against their own computing time.",
+          "kind": "script",
+          "tags": [
+            "gpu",
+            "gpuArray",
+            "sparse",
+            "linear-algebra",
+            "benchmark"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/gpu_engine/examples/gpu_sparse_race.m"
+        }
+      ]
+    },
+    {
+      "name": "graphics",
+      "title": "graphics",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Colorbar layouts",
+          "description": "Compare colorbar placement and styling options.",
+          "kind": "script",
+          "tags": [
+            "plot",
+            "color"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/colorbar/demo_colorbar.m"
+        },
+        {
+          "title": "Essential plot types",
+          "description": "Compare line, error-bar, bar, histogram, contour and surface plots in a compact gallery.",
+          "kind": "script",
+          "tags": [
+            "plot",
+            "beginner",
+            "visualization"
+          ],
+          "requirements": [
+            "plots"
+          ],
+          "file": "/modules/graphics/examples/essential_plot_types.m"
+        },
+        {
+          "title": "Draw a three-dimensional cube",
+          "description": "Spin a wireframe cube filled with random coloured segments.",
+          "kind": "script",
+          "tags": [
+            "3d",
+            "geometry"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/cube/demo_cube.m"
+        },
+        {
+          "title": "Animate image frames",
+          "description": "Create an animation from bundled image sequences.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "images"
+          ],
+          "requirements": [
+            "gui",
+            "graphics-io"
+          ],
+          "file": "/modules/graphics/examples/movie/demo_movie.m"
+        },
+        {
+          "title": "Surface lighting",
+          "description": "Explore lighting on a three-dimensional surface.",
+          "kind": "script",
+          "tags": [
+            "3d",
+            "lighting"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/surface-lighting/demo_surface_lighting.m"
+        },
+        {
+          "title": "Parametric rainbow rose",
+          "description": "Build a colorful three-dimensional flower from parametric equations.",
+          "kind": "script",
+          "tags": [
+            "3d",
+            "parametric",
+            "surface"
+          ],
+          "requirements": [
+            "plots"
+          ],
+          "file": "/modules/graphics/examples/rainbow_rose.m"
+        },
+        {
+          "title": "Animated dot tunnel",
+          "description": "Animate rings of points with depth, rotation and frame pacing.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "scatter",
+            "3d-effect"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/dot_tunnel.m"
+        },
+        {
+          "title": "Abstract particle vortex",
+          "description": "Animate a relaxing school-like vortex of luminous colored rectangles with depth, glow, paced rendering and an original ambient soundtrack.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "particles",
+            "scatter",
+            "realtime"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/abstract_particle_vortex.m"
+        },
+        {
+          "title": "Retro raycasting maze",
+          "description": "Explore a textured first-person maze rendered by a pure Nelson software raycaster.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "raycasting",
+            "game",
+            "realtime"
+          ],
+          "requirements": [
+            "gui",
+            "graphics-io"
+          ],
+          "file": "/modules/graphics/examples/retro_raycaster.m"
+        },
+        {
+          "title": "Particle funnel",
+          "description": "Animate five hundred soft particles bouncing through a polished funnel with fluid paced rendering.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "simulation",
+            "particles",
+            "realtime"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/particle_funnel.m"
+        },
+        {
+          "title": "Interactive controls",
+          "description": "Connect buttons and sliders to a plotted signal.",
+          "kind": "script",
+          "tags": [
+            "ui",
+            "callbacks"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/uicontrol/uicontrol_demo.m"
+        },
+        {
+          "title": "Interruptible controls",
+          "description": "Keep an interactive control responsive during updates.",
+          "kind": "script",
+          "tags": [
+            "ui",
+            "callbacks"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/uicontrol/uicontrol_demo_interruptible.m"
+        },
+        {
+          "title": "Complete UI controls",
+          "description": "Coordinate text, edit, slider, menu, checkbox, radio, list, toggle and push-button controls.",
+          "kind": "script",
+          "tags": [
+            "ui",
+            "uicontrol",
+            "callbacks"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/uicontrol/complete_uicontrol_demo.m"
+        },
+        {
+          "title": "Modern UI component gallery",
+          "description": "Explore UI figures, layouts, tabs, axes, containers, controls, indicators, trees and tables.",
+          "kind": "script",
+          "tags": [
+            "ui",
+            "components",
+            "callbacks"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/uicontrol/complete_ui_components_demo.m"
+        },
+        {
+          "title": "Nefertiti point cloud",
+          "description": "Render a bundled three-dimensional scan.",
+          "kind": "script",
+          "tags": [
+            "3d",
+            "data"
+          ],
+          "requirements": [
+            "gui",
+            "hdf5"
+          ],
+          "file": "/modules/graphics/examples/nefertiti-mask/nefertiti_mask.m"
+        },
+        {
+          "title": "Bunny surface",
+          "description": "Render a bundled triangulated surface.",
+          "kind": "script",
+          "tags": [
+            "3d",
+            "mesh"
+          ],
+          "requirements": [
+            "gui",
+            "hdf5"
+          ],
+          "file": "/modules/graphics/examples/stanford-bunny/stanford_bunny.m"
+        },
+        {
+          "title": "Teapot surface",
+          "description": "Render a classic parametric surface dataset.",
+          "kind": "script",
+          "tags": [
+            "3d",
+            "mesh"
+          ],
+          "requirements": [
+            "gui",
+            "hdf5"
+          ],
+          "file": "/modules/graphics/examples/utah-teapot/utah_teapot.m"
+        },
+        {
+          "title": "Mandelbrot fractal",
+          "description": "Render escape iterations across the complex plane.",
+          "kind": "script",
+          "tags": [
+            "fractal",
+            "complex",
+            "image"
+          ],
+          "requirements": [
+            "plots"
+          ],
+          "file": "/modules/graphics/examples/mandelbrot_fractal.m"
+        },
+        {
+          "title": "Moebius strip",
+          "description": "Build a one-sided parametric surface with a half twist.",
+          "kind": "script",
+          "tags": [
+            "3d",
+            "parametric",
+            "topology"
+          ],
+          "requirements": [
+            "plots"
+          ],
+          "file": "/modules/graphics/examples/moebius_strip.m"
+        },
+        {
+          "title": "Fractal tree",
+          "description": "Grow a binary tree through repeated rotations and scaling.",
+          "kind": "script",
+          "tags": [
+            "fractal",
+            "tree",
+            "geometry"
+          ],
+          "requirements": [
+            "plots"
+          ],
+          "file": "/modules/graphics/examples/fractal_tree.m"
+        },
+        {
+          "title": "Conway Game of Life",
+          "description": "Animate a cellular automaton with reproducible initial conditions.",
+          "kind": "script",
+          "tags": [
+            "cellular-automaton",
+            "animation",
+            "simulation"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/conway_game_of_life.m"
+        },
+        {
+          "title": "Gray-Scott reaction diffusion",
+          "description": "Simulate pattern formation in a two-species reaction-diffusion model.",
+          "kind": "script",
+          "tags": [
+            "reaction-diffusion",
+            "animation",
+            "simulation"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/gray_scott_reaction_diffusion.m"
+        },
+        {
+          "title": "2D fluid simulation",
+          "description": "Animate an incompressible jet that breaks on an obstacle into fine smoke vortices, solved in real time.",
+          "kind": "script",
+          "tags": [
+            "fluid",
+            "animation",
+            "simulation",
+            "realtime"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/fluid_simulation_2d.m"
+        },
+        {
+          "title": "2D SPH particle fluid",
+          "description": "Stir an interactive 2D fluid of separate Smoothed Particle Hydrodynamics particles that fill the tank and bounce off its walls, each dot tinted by its speed.",
+          "kind": "script",
+          "tags": [
+            "fluid",
+            "animation",
+            "simulation",
+            "particles",
+            "realtime"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/fluid_sph_2d.m"
+        },
+        {
+          "title": "Mathematical shader",
+          "description": "Compose a colorful image from vectorized waves, rings and projection.",
+          "kind": "script",
+          "tags": [
+            "generative-art",
+            "image",
+            "vectorization"
+          ],
+          "requirements": [
+            "plots"
+          ],
+          "file": "/modules/graphics/examples/mathematical_shader.m"
+        },
+        {
+          "title": "Interactive analog clock",
+          "description": "Animate clock hands live and stop the animation with a UI control.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "uicontrol",
+            "time"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/analog_clock.m"
+        },
+        {
+          "title": "Twisted surface animation",
+          "description": "Animate a bounded sequence of smoothly deformed parametric surfaces.",
+          "kind": "script",
+          "tags": [
+            "3d",
+            "surface",
+            "animation"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/twisted_surface_animation.m"
+        },
+        {
+          "title": "Realtime 3D Boing Ball",
+          "description": "Bounce a shaded checkered ball across a three-dimensional room with direction-linked spin and dynamic floor and wall shadows.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "3d",
+            "shadows",
+            "realtime"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/boing_ball_3d.m"
+        },
+        {
+          "title": "Formula racing aerodynamic trade-off",
+          "description": "Compare low-drag and high-downforce setups with animated cars, speed profiles and lap-time delta.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "simulation",
+            "vehicle-dynamics"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/formula_racing_aero_tradeoff.m"
+        },
+        {
+          "title": "Aircraft flight animation",
+          "description": "Follow a fixed-wing aircraft along a three-dimensional path with synchronized telemetry and an artificial horizon.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "simulation",
+            "flight-dynamics",
+            "3d"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/aircraft_flight_animation.m"
+        },
+        {
+          "title": "Potential flow past a cylinder",
+          "description": "Advect tracer particles through the potential flow past a circular cylinder, with live sliders for circulation and free-stream speed.",
+          "kind": "script",
+          "tags": [
+            "fluid",
+            "animation",
+            "potential-flow"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/potential_flow_cylinder.m"
+        },
+        {
+          "title": "Vibrating membrane (normal modes)",
+          "description": "Animated 3D surface of the standing-wave normal modes of a rectangular membrane, with live sliders to reshape the mode amplitudes.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "waves",
+            "surface"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/vibrating_membrane.m"
+        },
+        {
+          "title": "Harmonograph",
+          "description": "Animate a harmonograph tracing decaying Lissajous figures with a moving pen and interactive frequency and damping controls.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "curves",
+            "lissajous"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/harmonograph.m"
+        },
+        {
+          "title": "Realtime demoscene reel",
+          "description": "Run a fullscreen, music-synchronized demoscene reel with plasma, tunnel, starfield, rotozoomer, a flat-shaded 3D vector cube and a sine scroller, all software-rendered in pure Nelson over a procedurally generated synthwave soundtrack.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "demoscene",
+            "realtime",
+            "audio"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/demoscene.m"
+        },
+        {
+          "title": "uihtml: a page and Nelson exchanging values",
+          "description": "A slider in an HTML page sends its value to Nelson, which converts it and writes the result back into Data.",
+          "kind": "script",
+          "tags": [
+            "uihtml",
+            "html",
+            "interactive"
+          ],
+          "requirements": [
+            "web_gui"
+          ],
+          "file": "/modules/graphics/examples/uihtml_unit_converter.m"
+        },
+        {
+          "title": "uihtml: wave packet in a well you shape",
+          "description": "Nelson diagonalises the Hamiltonian once per shape change; the page animates the exact evolution at 60 fps, phase drawn as hue.",
+          "kind": "script",
+          "tags": [
+            "uihtml",
+            "quantum",
+            "interactive",
+            "animation"
+          ],
+          "requirements": [
+            "web_gui"
+          ],
+          "file": "/modules/graphics/examples/uihtml_wave_packet.m"
+        },
+        {
+          "title": "Portable curves and peaks",
+          "description": "Render a sine curve and an interactive peaks surface with the portable plotting backend.",
+          "kind": "script",
+          "tags": [
+            "plot",
+            "surface",
+            "portable"
+          ],
+          "requirements": [
+            "plots"
+          ],
+          "file": "/modules/graphics/examples/portable_peaks.m"
+        },
+        {
+          "title": "Bi-level ventilator monitor",
+          "description": "Simulate a single-compartment lung under bi-level PC-AC ventilation with live pressure, flow and volume waveforms, a pressure-volume loop, real-time monitoring and adjustable settings.",
+          "kind": "script",
+          "tags": [
+            "ui",
+            "simulation",
+            "realtime",
+            "medical"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/ventilator/ventilator_gui.m"
+        },
+        {
+          "title": "Cube solver, layer by layer",
+          "description": "Scramble a 3x3 cube or paint your own on the unfolded net, then watch it solved in seven narrated stages with animated layer turns, a guiding camera and an exploding finale.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "3d",
+            "algorithm",
+            "puzzle",
+            "sound"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics/examples/rubiks_cube/rubiks_cube.m"
+        }
+      ]
+    },
+    {
+      "name": "graphics_io",
+      "title": "graphics io",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Export a plot as an image",
+          "description": "Render a hidden figure and save it as a PNG in the temporary directory.",
+          "kind": "script",
+          "tags": [
+            "graphics",
+            "export"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics_io/examples/export_plot.m"
+        },
+        {
+          "title": "imwrite contact sheet",
+          "description": "Render plasma thumbnails, write each one with imwrite and read it straight back with imread to fill a growing contact sheet.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "imwrite",
+            "imread"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/graphics_io/examples/contact_sheet.m"
+        }
+      ]
+    },
+    {
+      "name": "hdf5",
+      "title": "hdf5",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "HDF5 dataset round trip",
+          "description": "Create a dataset in a temporary HDF5 file and read it back.",
+          "kind": "script",
+          "tags": [
+            "hdf5",
+            "data"
+          ],
+          "requirements": [],
+          "file": "/modules/hdf5/examples/hdf5_roundtrip.m"
+        },
+        {
+          "title": "HDF5 point cloud spin",
+          "description": "Write a trefoil-knot point cloud to HDF5 datasets, read it back with h5read and spin the 3-D cloud in real time.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "hdf5",
+            "3d"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/hdf5/examples/point_cloud_spin.m"
+        }
+      ]
+    },
+    {
+      "name": "image_processing",
+      "title": "image processing",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Denoise a grayscale image",
+          "description": "Apply a median filter to synthetic impulse noise.",
+          "kind": "script",
+          "tags": [
+            "image",
+            "filtering"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/image_processing/examples/denoise_image.m"
+        },
+        {
+          "title": "Binary image morphology",
+          "description": "Clean binary regions and display their boundaries.",
+          "kind": "script",
+          "tags": [
+            "image",
+            "morphology"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/image_processing/examples/morphology_shapes.m"
+        },
+        {
+          "title": "Rotate a synthetic image",
+          "description": "Animate bilinear image rotation without relying on an external image file.",
+          "kind": "script",
+          "tags": [
+            "image",
+            "rotation",
+            "animation"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/image_processing/examples/rotate_synthetic_image.m"
+        },
+        {
+          "title": "Sobel edge detection",
+          "description": "Compute horizontal and vertical gradients on a self-contained synthetic image.",
+          "kind": "script",
+          "tags": [
+            "image",
+            "edges",
+            "sobel"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/image_processing/examples/sobel_edge_detection.m"
+        }
+      ]
+    },
+    {
+      "name": "integer",
+      "title": "integer",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Fixed-width integer arithmetic",
+          "description": "Inspect integer ranges and saturation during conversion and arithmetic.",
+          "kind": "script",
+          "tags": [
+            "integer",
+            "conversion",
+            "saturation"
+          ],
+          "requirements": [],
+          "file": "/modules/integer/examples/fixed_width_integers.m"
+        },
+        {
+          "title": "Elementary cellular automaton",
+          "description": "Stream a one-dimensional Wolfram cellular automaton whose uint8 cells scroll downward, drawing Sierpinski triangles (rule 90) or chaos (rule 30).",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "integer",
+            "cellular-automaton"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/integer/examples/cellular_automaton.m"
+        }
+      ]
+    },
+    {
+      "name": "json",
+      "title": "json",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Read and write JSON",
+          "description": "Inspect a patient record and write a formatted copy in the temporary directory.",
+          "kind": "script",
+          "tags": [
+            "json",
+            "files",
+            "beginner"
+          ],
+          "requirements": [],
+          "file": "/modules/json/examples/json_patient.m"
+        },
+        {
+          "title": "JSON particle fountain",
+          "description": "Decode a JSON scene with jsondecode and animate a particle fountain whose emitters, colours, gravity and drag all come straight from the data.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "json",
+            "particles"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/json/examples/json_particles.m"
+        }
+      ]
+    },
+    {
+      "name": "linear_algebra",
+      "title": "linear algebra",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Solve a linear system",
+          "description": "Solve a small symmetric system and verify its residual.",
+          "kind": "script",
+          "tags": [
+            "linear-system",
+            "beginner"
+          ],
+          "requirements": [],
+          "file": "/modules/linear_algebra/examples/solve_linear_system.m"
+        },
+        {
+          "title": "Compare matrix decompositions",
+          "description": "Validate LU, QR and eigenvalue factorizations numerically.",
+          "kind": "script",
+          "tags": [
+            "decomposition",
+            "matrix"
+          ],
+          "requirements": [],
+          "file": "/modules/linear_algebra/examples/matrix_decompositions.m"
+        },
+        {
+          "title": "Preconditioned conjugate gradient",
+          "description": "Compare an iterative sparse solve with and without incomplete Cholesky preconditioning.",
+          "kind": "script",
+          "tags": [
+            "iterative-solver",
+            "sparse",
+            "preconditioning"
+          ],
+          "requirements": [],
+          "file": "/modules/linear_algebra/examples/preconditioned_conjugate_gradient.m"
+        }
+      ]
+    },
+    {
+      "name": "logical",
+      "title": "logical",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Filter data with logical masks",
+          "description": "Combine conditions to select and replace measurements without loops.",
+          "kind": "script",
+          "tags": [
+            "logical",
+            "indexing",
+            "filtering"
+          ],
+          "requirements": [],
+          "file": "/modules/logical/examples/logical_indexing.m"
+        }
+      ]
+    },
+    {
+      "name": "matio",
+      "title": "matio",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "MAT file round trip",
+          "description": "Save selected variables to a temporary data file and reload them.",
+          "kind": "script",
+          "tags": [
+            "mat-file",
+            "workspace"
+          ],
+          "requirements": [],
+          "file": "/modules/matio/examples/mat_file_roundtrip.m"
+        },
+        {
+          "title": "MAT-file orbit replay",
+          "description": "Save a precessing three-dimensional rose orbit to a MAT-file, load it back with loadmat and replay it as a rotating comet trail.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "mat-file",
+            "3d"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/matio/examples/orbit_replay.m"
+        }
+      ]
+    },
+    {
+      "name": "modules_manager",
+      "title": "modules manager",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Create and test a module",
+          "description": "Build a minimal module in the temporary directory, load it, test it and unload it.",
+          "kind": "script",
+          "tags": [
+            "module",
+            "testing"
+          ],
+          "requirements": [],
+          "file": "/modules/modules_manager/examples/create_temporary_module.m"
+        }
+      ]
+    },
+    {
+      "name": "netcdf",
+      "title": "netcdf",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "NetCDF variable round trip",
+          "description": "Create a temporary NetCDF variable and read its values back.",
+          "kind": "script",
+          "tags": [
+            "netcdf",
+            "data"
+          ],
+          "requirements": [],
+          "file": "/modules/netcdf/examples/netcdf_roundtrip.m"
+        },
+        {
+          "title": "NetCDF climate field",
+          "description": "Write a moving temperature-anomaly field to a NetCDF variable, read it back with ncread and play the months back on a diverging blue-red map.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "netcdf",
+            "climate"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/netcdf/examples/climate_field.m"
+        }
+      ]
+    },
+    {
+      "name": "notebook",
+      "title": "notebook",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Notebook showcase",
+          "description": "A ready-made .nlx document with every block kind - headings, text, a LaTeX equation, figures, interactive controls and a live task. Opens in the Notebook editor.",
+          "kind": "command",
+          "tags": [
+            "notebook",
+            "nlx",
+            "visualization"
+          ],
+          "requirements": [
+            "web_gui"
+          ],
+          "command": "edit([modulepath('notebook'), '/examples/notebook_showcase.nlx'])"
+        },
+        {
+          "title": "Interactive signals",
+          "description": "A ready-made .nlx document whose sliders reshape a waveform and update its spectrum live. Opens in the Notebook editor.",
+          "kind": "command",
+          "tags": [
+            "notebook",
+            "nlx",
+            "signal"
+          ],
+          "requirements": [
+            "web_gui"
+          ],
+          "command": "edit([modulepath('notebook'), '/examples/interactive_signals.nlx'])"
+        },
+        {
+          "title": "Interactive controls",
+          "description": "A ready-made .nlx document with one section per kind of control - slider, number field, range slider, drop-down, check box, state button, text field, color picker, date picker, file browser, variable selector and run button. Opens in the Notebook editor.",
+          "kind": "command",
+          "tags": [
+            "notebook",
+            "nlx",
+            "visualization"
+          ],
+          "requirements": [
+            "web_gui"
+          ],
+          "command": "edit([modulepath('notebook'), '/examples/notebook_controls.nlx'])"
+        }
+      ]
+    },
+    {
+      "name": "ode_solvers",
+      "title": "ode solvers",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Bouncing ball events",
+          "description": "Integrate a bouncing ball model with event detection.",
+          "kind": "script",
+          "tags": [
+            "ode",
+            "events"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/ode_solvers/examples/ballode.m"
+        },
+        {
+          "title": "Delay and boundary-value solvers",
+          "description": "Delayed logistic growth with dde23 and ddesd, and the two solutions of a boundary-value problem with bvp4c and bvp5c.",
+          "kind": "script",
+          "tags": [
+            "dde",
+            "boundary-value"
+          ],
+          "requirements": [],
+          "file": "/modules/ode_solvers/examples/dde_bvp_added_features_example.m"
+        },
+        {
+          "title": "Delay sensitivity",
+          "description": "Study sensitivities in a delayed differential system.",
+          "kind": "script",
+          "tags": [
+            "ode",
+            "sensitivity"
+          ],
+          "requirements": [],
+          "file": "/modules/ode_solvers/examples/ode_delay_sensitivity_example.m"
+        },
+        {
+          "title": "Fully implicit system",
+          "description": "Compute consistent initial conditions for an implicit system.",
+          "kind": "script",
+          "tags": [
+            "ode",
+            "implicit"
+          ],
+          "requirements": [],
+          "file": "/modules/ode_solvers/examples/ode_fully_implicit_consistent_example.m"
+        },
+        {
+          "title": "Events and interpolation",
+          "description": "Use solver objects, event locations and dense interpolation.",
+          "kind": "script",
+          "tags": [
+            "ode",
+            "events"
+          ],
+          "requirements": [],
+          "file": "/modules/ode_solvers/examples/ode_object_event_interpolation_example.m"
+        },
+        {
+          "title": "Sparse preconditioning",
+          "description": "Solve a larger system with a sparse preconditioner.",
+          "kind": "script",
+          "tags": [
+            "ode",
+            "sparse"
+          ],
+          "requirements": [],
+          "file": "/modules/ode_solvers/examples/ode_sundials_sparse_preconditioner_example.m"
+        },
+        {
+          "title": "Measure ode45 convergence",
+          "description": "Compare measured integration errors with fourth- and fifth-order reference slopes.",
+          "kind": "script",
+          "tags": [
+            "ode45",
+            "accuracy",
+            "convergence"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/ode_solvers/examples/ode45_convergence.m"
+        },
+        {
+          "title": "Lorenz attractor",
+          "description": "Integrate a chaotic three-state system and display its phase-space trajectory.",
+          "kind": "script",
+          "tags": [
+            "ode45",
+            "chaos",
+            "phase-space"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/ode_solvers/examples/lorenz_attractor.m"
+        },
+        {
+          "title": "Black hole funnel orbit",
+          "description": "Orbit a point mass on the curved z = -1/r funnel and relaunch it from an interactive control panel.",
+          "kind": "script",
+          "tags": [
+            "ode45",
+            "animation",
+            "gravity"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/ode_solvers/examples/black_hole.m"
+        },
+        {
+          "title": "Levitron spinning top",
+          "description": "Integrate the heavy symmetric-top equations and animate the hovering, precessing and nutating top in 3D.",
+          "kind": "script",
+          "tags": [
+            "ode45",
+            "animation",
+            "gyroscope"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/ode_solvers/examples/levitron.m"
+        },
+        {
+          "title": "Solar system (N-body gravity)",
+          "description": "Precompute a softened 3D N-body solar system with ode45, then animate planets on inclined orbits with fading trails and interactive controls.",
+          "kind": "script",
+          "tags": [
+            "ode45",
+            "animation",
+            "nbody",
+            "gravity"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/ode_solvers/examples/solar_system.m"
+        },
+        {
+          "title": "Strange attractors gallery",
+          "description": "Pick a famous 3D strange attractor (Aizawa, Rossler, Thomas, Halvorsen, Lorenz), integrate it with ode45 and animate a growing, slowly rotating comet that traces the chaotic orbit.",
+          "kind": "script",
+          "tags": [
+            "ode45",
+            "chaos",
+            "strange-attractor",
+            "animation"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/ode_solvers/examples/strange_attractors.m"
+        },
+        {
+          "title": "Rigid triple pendulum",
+          "description": "Animate three distributed-mass rigid rods with coupled nonlinear dynamics, angle traces and energy monitoring.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "simulation",
+            "mechanics",
+            "chaos"
+          ],
+          "requirements": [
+            "plots",
+            "ode-solvers"
+          ],
+          "file": "/modules/ode_solvers/examples/rigid_triple_pendulum.m"
+        }
+      ]
+    },
+    {
+      "name": "optimization",
+      "title": "optimization",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Unconstrained minimization",
+          "description": "Locate the minimum of a smooth two-variable objective.",
+          "kind": "script",
+          "tags": [
+            "optimization",
+            "unconstrained"
+          ],
+          "requirements": [],
+          "file": "/modules/optimization/examples/unconstrained_minimum.m"
+        },
+        {
+          "title": "Constrained quadratic program",
+          "description": "Solve a bounded quadratic problem with a linear inequality.",
+          "kind": "script",
+          "tags": [
+            "optimization",
+            "constraints"
+          ],
+          "requirements": [],
+          "file": "/modules/optimization/examples/constrained_quadratic.m"
+        },
+        {
+          "title": "Fit a noisy ellipse",
+          "description": "Estimate the center, axes and rotation of an ellipse using unconstrained optimization.",
+          "kind": "script",
+          "tags": [
+            "fitting",
+            "geometry",
+            "fminsearch"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/optimization/examples/fit_noisy_ellipse.m"
+        }
+      ]
+    },
+    {
+      "name": "overload",
+      "title": "overload",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Define an overloaded class",
+          "description": "Use a class folder to customize display, indexing and addition.",
+          "kind": "script",
+          "tags": [
+            "objects",
+            "operators"
+          ],
+          "requirements": [],
+          "file": "/modules/overload/examples/complex/example_complex.m"
+        },
+        {
+          "title": "Quaternion rotating cube",
+          "description": "Define a quaternion class that overloads the * operator with the Hamilton product, then spin a 3-D cube by composing rotations with it frame after frame.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "operators",
+            "quaternion",
+            "3d"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/overload/examples/quaternion/rotating_cube.m"
+        }
+      ]
+    },
+    {
+      "name": "parquet",
+      "title": "parquet",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Parquet table round trip",
+          "description": "Write a typed table to a temporary Parquet file and read it back.",
+          "kind": "script",
+          "tags": [
+            "parquet",
+            "table"
+          ],
+          "requirements": [],
+          "file": "/modules/parquet/examples/parquet_roundtrip.m"
+        },
+        {
+          "title": "Parquet galaxy density",
+          "description": "Write two hundred thousand spiral-galaxy stars to a Parquet file, stream them back and bin them into a live two-dimensional density map.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "parquet",
+            "big-data"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/parquet/examples/galaxy_density.m"
+        }
+      ]
+    },
+    {
+      "name": "polynomial_functions",
+      "title": "polynomial functions",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Polynomial roots and coefficients",
+          "description": "Build a polynomial from roots and recover them numerically.",
+          "kind": "script",
+          "tags": [
+            "polynomial",
+            "roots"
+          ],
+          "requirements": [],
+          "file": "/modules/polynomial_functions/examples/polynomial_roots.m"
+        },
+        {
+          "title": "Newton fractal",
+          "description": "Zoom into the Newton basins of z^3 - 1 in the complex plane, each pixel coloured by the root it reaches, with a live pixels-per-second read-out.",
+          "kind": "script",
+          "tags": [
+            "fractal",
+            "complex",
+            "animation",
+            "audio"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/polynomial_functions/examples/newton_fractal.m"
+        }
+      ]
+    },
+    {
+      "name": "profiler",
+      "title": "profiler",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Profile a computation",
+          "description": "Collect timing information for repeated matrix decompositions.",
+          "kind": "script",
+          "tags": [
+            "profiling",
+            "performance"
+          ],
+          "requirements": [],
+          "file": "/modules/profiler/examples/profile_computation.m"
+        },
+        {
+          "title": "Profiler hotspots",
+          "description": "Profile a mixed workload with profile() and reveal where the time went as animated horizontal bars, longest first.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "profiling",
+            "performance"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/profiler/examples/profile_flame.m"
+        }
+      ]
+    },
+    {
+      "name": "random",
+      "title": "random",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Reproducible random samples",
+          "description": "Seed the generator and create uniform and normal samples.",
+          "kind": "script",
+          "tags": [
+            "random",
+            "reproducibility"
+          ],
+          "requirements": [],
+          "file": "/modules/random/examples/reproducible_random.m"
+        },
+        {
+          "title": "Estimate pi with Monte Carlo sampling",
+          "description": "Visualize how uniformly distributed random points approximate the area of a circle.",
+          "kind": "script",
+          "tags": [
+            "random",
+            "monte-carlo",
+            "visualization"
+          ],
+          "requirements": [
+            "plots"
+          ],
+          "file": "/modules/random/examples/monte_carlo_pi.m"
+        },
+        {
+          "title": "Galton board bell curve",
+          "description": "Drop balls through a peg board where each fair coin from rand sends them left or right, and watch the bins fill into the normal curve in real time.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "random",
+            "statistics",
+            "realtime"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/random/examples/galton_board.m"
+        }
+      ]
+    },
+    {
+      "name": "signal_processing",
+      "title": "signal processing",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Filter a noisy signal",
+          "description": "Design an FIR filter and smooth a synthetic measurement.",
+          "kind": "script",
+          "tags": [
+            "signal",
+            "filter"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/signal_processing/examples/filter_noisy_signal.m"
+        },
+        {
+          "title": "Inspect a signal spectrum",
+          "description": "Use a Fourier transform to reveal two frequency components.",
+          "kind": "script",
+          "tags": [
+            "signal",
+            "spectrum"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/signal_processing/examples/signal_spectrum.m"
+        },
+        {
+          "title": "Track a chirp with a spectrogram",
+          "description": "Use short-time spectral analysis to reveal a frequency sweep over time.",
+          "kind": "script",
+          "tags": [
+            "signal",
+            "spectrogram",
+            "chirp",
+            "time-frequency"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/signal_processing/examples/chirp_spectrogram.m"
+        }
+      ]
+    },
+    {
+      "name": "sparse",
+      "title": "sparse",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Solve a sparse Poisson system",
+          "description": "Assemble a banded sparse operator and solve a boundary-value discretization.",
+          "kind": "script",
+          "tags": [
+            "sparse",
+            "linear-system"
+          ],
+          "requirements": [],
+          "file": "/modules/sparse/examples/sparse_poisson.m"
+        },
+        {
+          "title": "Reduce sparse matrix bandwidth",
+          "description": "Visualize a shuffled Poisson matrix and reduce its bandwidth with reverse Cuthill-McKee ordering.",
+          "kind": "script",
+          "tags": [
+            "sparse",
+            "ordering",
+            "spy",
+            "bandwidth"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/sparse/examples/sparsity_ordering.m"
+        },
+        {
+          "title": "Sparse heat diffusion",
+          "description": "Diffuse heat across a plate in real time with a sparse five-point Laplacian built from spdiags and kron, while two hot spots orbit and keep injecting energy.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "sparse",
+            "simulation",
+            "realtime"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/sparse/examples/heat_diffusion.m"
+        }
+      ]
+    },
+    {
+      "name": "special_functions",
+      "title": "special functions",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Compare interpolation methods",
+          "description": "Reconstruct a smooth signal from sparse samples with four interpolation methods.",
+          "kind": "script",
+          "tags": [
+            "interpolation",
+            "interp1",
+            "comparison"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/special_functions/examples/interpolation_methods.m"
+        },
+        {
+          "title": "Ulam spiral of primes",
+          "description": "Wind the integers along a square spiral and light up the primes from primes(), revealing the diagonal streaks that still puzzle number theory.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "primes",
+            "number-theory"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/special_functions/examples/ulam_spiral.m"
+        }
+      ]
+    },
+    {
+      "name": "spreadsheet",
+      "title": "spreadsheet",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Spreadsheet round trip",
+          "description": "Write a table to a temporary workbook and read it back.",
+          "kind": "script",
+          "tags": [
+            "spreadsheet",
+            "table"
+          ],
+          "requirements": [],
+          "file": "/modules/spreadsheet/examples/spreadsheet_roundtrip.m"
+        },
+        {
+          "title": "Sales bar race",
+          "description": "Write monthly cumulative sales to a CSV, read them back with readtable and race the products as sorted bars month after month.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "spreadsheet",
+            "table"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/spreadsheet/examples/sales_race.m"
+        }
+      ]
+    },
+    {
+      "name": "statistics",
+      "title": "statistics",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Descriptive statistics",
+          "description": "Summarize measurements with central tendency, spread and a robust range.",
+          "kind": "script",
+          "tags": [
+            "statistics",
+            "beginner"
+          ],
+          "requirements": [],
+          "file": "/modules/statistics/examples/descriptive_statistics.m"
+        },
+        {
+          "title": "Correlation analysis",
+          "description": "Quantify the linear association between paired observations.",
+          "kind": "script",
+          "tags": [
+            "statistics",
+            "correlation"
+          ],
+          "requirements": [],
+          "file": "/modules/statistics/examples/correlation_analysis.m"
+        },
+        {
+          "title": "Weibull inverse sampling",
+          "description": "Generate a Weibull population from uniform random values and compare bin probabilities.",
+          "kind": "script",
+          "tags": [
+            "distribution",
+            "sampling",
+            "weibull"
+          ],
+          "requirements": [
+            "plots"
+          ],
+          "file": "/modules/statistics/examples/weibull_sampling.m"
+        },
+        {
+          "title": "K-means clustering",
+          "description": "Partition a two-dimensional dataset and visualize observations with their estimated centers.",
+          "kind": "script",
+          "tags": [
+            "statistics",
+            "clustering",
+            "kmeans"
+          ],
+          "requirements": [
+            "plots"
+          ],
+          "file": "/modules/statistics/examples/kmeans_clustering.m"
+        },
+        {
+          "title": "Handwriting recognition",
+          "description": "Draw a digit or capital letter with the mouse; a k-nearest-neighbour classifier names it in large type.",
+          "kind": "script",
+          "tags": [
+            "classification",
+            "knn",
+            "interactive"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/statistics/examples/handwriting_recognition/demo_handwriting_recognition.m"
+        }
+      ]
+    },
+    {
+      "name": "string",
+      "title": "string",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Parse measurement records",
+          "description": "Split structured text records and convert their numeric fields.",
+          "kind": "script",
+          "tags": [
+            "text",
+            "parsing",
+            "strings"
+          ],
+          "requirements": [],
+          "file": "/modules/string/examples/parse_measurements.m"
+        },
+        {
+          "title": "Sine scroller banner",
+          "description": "Build a marquee with strjoin and pad, then scroll it as a rainbow sine wave of characters in the demoscene tradition.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "strings",
+            "demoscene"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/string/examples/sine_scroller.m"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "title": "table",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Build and filter a table",
+          "description": "Create typed columns and select rows with a logical condition.",
+          "kind": "script",
+          "tags": [
+            "table",
+            "filtering"
+          ],
+          "requirements": [],
+          "file": "/modules/table/examples/build_and_select_table.m"
+        },
+        {
+          "title": "Join related tables",
+          "description": "Combine measurements and metadata by a shared station key.",
+          "kind": "script",
+          "tags": [
+            "table",
+            "join"
+          ],
+          "requirements": [],
+          "file": "/modules/table/examples/join_tables.m"
+        }
+      ]
+    },
+    {
+      "name": "tests_manager",
+      "title": "tests manager",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Run a unit test",
+          "description": "Create a temporary assertion-based test and execute it with the test manager.",
+          "kind": "script",
+          "tags": [
+            "testing",
+            "automation"
+          ],
+          "requirements": [],
+          "file": "/modules/tests_manager/examples/run_unit_test.m"
+        }
+      ]
+    },
+    {
+      "name": "time",
+      "title": "time",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Calendar arithmetic",
+          "description": "Build a monthly schedule while preserving calendar semantics at month ends.",
+          "kind": "script",
+          "tags": [
+            "datetime",
+            "calendar",
+            "schedule"
+          ],
+          "requirements": [],
+          "file": "/modules/time/examples/calendar_arithmetic.m"
+        },
+        {
+          "title": "World clock",
+          "description": "Tick four analog clocks from the live clock, shifting each by a city hour offset with datenum and datevec serial-date arithmetic.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "time",
+            "clock"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/time/examples/world_clock.m"
+        }
+      ]
+    },
+    {
+      "name": "trigonometric_functions",
+      "title": "trigonometric functions",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Coordinate-system round trip",
+          "description": "Convert planar and spatial points between Cartesian, polar and spherical coordinates.",
+          "kind": "script",
+          "tags": [
+            "coordinates",
+            "polar",
+            "spherical"
+          ],
+          "requirements": [],
+          "file": "/modules/trigonometric_functions/examples/coordinate_transforms.m"
+        },
+        {
+          "title": "Lissajous figure with sound",
+          "description": "Morph a Lissajous curve x = sin(a t), y = sin(b t + phase) while a chord of the two frequencies plays, so a simple ratio is seen and heard as a consonant interval.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "trigonometry",
+            "audio"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/trigonometric_functions/examples/lissajous_sound.m"
+        }
+      ]
+    },
+    {
+      "name": "validators",
+      "title": "validators",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "Parse function inputs",
+          "description": "Define required, optional and named arguments with validation.",
+          "kind": "script",
+          "tags": [
+            "validation",
+            "functions"
+          ],
+          "requirements": [],
+          "file": "/modules/validators/examples/inputParser_example.m"
+        },
+        {
+          "title": "Validate attributes",
+          "description": "Check value type, dimensions and numeric constraints.",
+          "kind": "script",
+          "tags": [
+            "validation",
+            "errors"
+          ],
+          "requirements": [],
+          "file": "/modules/validators/examples/validateattributes_example.m"
+        },
+        {
+          "title": "Validate text choices",
+          "description": "Resolve a text value against an accepted set.",
+          "kind": "script",
+          "tags": [
+            "validation",
+            "text"
+          ],
+          "requirements": [],
+          "file": "/modules/validators/examples/validatestring_example.m"
+        }
+      ]
+    },
+    {
+      "name": "xml",
+      "title": "xml",
+      "source": "nelson",
+      "examples": [
+        {
+          "title": "XML document round trip",
+          "description": "Write XML to a temporary file, parse it and serialize the document.",
+          "kind": "script",
+          "tags": [
+            "xml",
+            "data"
+          ],
+          "requirements": [],
+          "file": "/modules/xml/examples/xml_roundtrip.m"
+        },
+        {
+          "title": "XML bouncing-ball scene",
+          "description": "Write a scene of balls to XML with writestruct, read it back with readstruct and animate the balls bouncing, so the XML file fully drives the picture.",
+          "kind": "script",
+          "tags": [
+            "animation",
+            "xml",
+            "scene"
+          ],
+          "requirements": [
+            "gui"
+          ],
+          "file": "/modules/xml/examples/xml_scene.m"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "locale": "en_US"
+}

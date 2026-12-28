@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "file": "fixed_width_integers.m",
+      "title": {
+        "en_US": "Fixed-width integer arithmetic",
+        "fr_FR": "Arithmétique entière à largeur fixe"
+      },
+      "description": {
+        "en_US": "Inspect integer ranges and saturation during conversion and arithmetic.",
+        "fr_FR": "Examiner les plages entières et la saturation pendant les conversions et les calculs."
+      },
+      "tags": [
+        "integer",
+        "conversion",
+        "saturation"
+      ],
+      "requirements": []
+    },
+    {
+      "file": "cellular_automaton.m",
+      "title": {
+        "en_US": "Elementary cellular automaton",
+        "fr_FR": "Automate cellulaire élémentaire"
+      },
+      "description": {
+        "en_US": "Stream a one-dimensional Wolfram cellular automaton whose uint8 cells scroll downward, drawing Sierpinski triangles (rule 90) or chaos (rule 30).",
+        "fr_FR": "Dérouler un automate cellulaire de Wolfram unidimensionnel dont les cellules uint8 défilent vers le bas, dessinant des triangles de Sierpinski (règle 90) ou du chaos (règle 30)."
+      },
+      "tags": [
+        "animation",
+        "integer",
+        "cellular-automaton"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    }
+  ]
+}

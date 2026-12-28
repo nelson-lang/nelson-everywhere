@@ -1,0 +1,403 @@
+{
+  "version": "1.0.0",
+  "format": "nflow-3",
+  "metadata": {
+    "author": "Allan CORNET",
+    "createdBy": "Allan CORNET",
+    "created": "2026-08-03",
+    "lastSavedBy": "allan",
+    "lastSavedAt": "2026-08-09T06:21:46.597Z",
+    "tool": "Nelson nflow"
+  },
+  "license": "LGPL-3.0",
+  "comments": "P vs PI vs PID on the same lightly damped plant 1/(s^2+0.5s+1), step at t=1 s. P (Kp=2) oscillates toward 2/3 and keeps a steady-state error; PI (Kp=2, Ki=1) removes the error but overshoots by about 40% and is still ringing at 10 s; PID (Kp=3, Ki=1.5, Kd=1.2) settles at 1 with about 15% overshoot. The first scope overlays the plant outputs, the second the control signals (note the derivative kick at the step).",
+  "name": "PID Demo - P vs PI vs PID",
+  "blocks": [
+    {
+      "id": "r1",
+      "type": "Step",
+      "x": 60,
+      "y": 340,
+      "rotation": 0,
+      "params": {
+        "Time": 1
+      }
+    },
+    {
+      "id": "e1",
+      "type": "Sum",
+      "x": 220,
+      "y": 120,
+      "rotation": 0,
+      "params": {
+        "Inputs": "-+"
+      }
+    },
+    {
+      "id": "c1",
+      "type": "PID1dof",
+      "x": 360,
+      "y": 120,
+      "rotation": 0,
+      "params": {
+        "P": 2,
+        "I": 0,
+        "D": 0,
+        "LowerSaturationLimit": "-inf",
+        "UpperSaturationLimit": "inf",
+        "N": 0
+      }
+    },
+    {
+      "id": "p1",
+      "type": "TransferFcn",
+      "x": 560,
+      "y": 120,
+      "rotation": 0,
+      "params": {
+        "Numerator": [
+          1
+        ],
+        "Denominator": [
+          1,
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "type": "Sum",
+      "x": 220,
+      "y": 340,
+      "rotation": 0,
+      "params": {
+        "Inputs": "-+"
+      }
+    },
+    {
+      "id": "c2",
+      "type": "PID1dof",
+      "x": 360,
+      "y": 340,
+      "rotation": 0,
+      "params": {
+        "P": 2,
+        "I": 1,
+        "D": 0,
+        "LowerSaturationLimit": "-inf",
+        "UpperSaturationLimit": "inf",
+        "N": 0
+      }
+    },
+    {
+      "id": "p2",
+      "type": "TransferFcn",
+      "x": 560,
+      "y": 340,
+      "rotation": 0,
+      "params": {
+        "Numerator": [
+          1
+        ],
+        "Denominator": [
+          1,
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "type": "Sum",
+      "x": 220,
+      "y": 560,
+      "rotation": 0,
+      "params": {
+        "Inputs": "-+"
+      }
+    },
+    {
+      "id": "c3",
+      "type": "PID1dof",
+      "x": 360,
+      "y": 560,
+      "rotation": 0,
+      "params": {
+        "P": 3,
+        "I": 1.5,
+        "D": 1.2,
+        "LowerSaturationLimit": "-inf",
+        "UpperSaturationLimit": "inf",
+        "N": 0
+      }
+    },
+    {
+      "id": "p3",
+      "type": "TransferFcn",
+      "x": 560,
+      "y": 560,
+      "rotation": 0,
+      "params": {
+        "Numerator": [
+          1
+        ],
+        "Denominator": [
+          1,
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "id": "sc1",
+      "type": "Scope",
+      "x": 900,
+      "y": 240,
+      "rotation": 0,
+      "params": {
+        "TMin": "",
+        "TMax": "",
+        "YMin": -0.1,
+        "YMax": 1.8,
+        "width": 360,
+        "height": 300,
+        "ShowTickLabels": false
+      }
+    },
+    {
+      "id": "sc2",
+      "type": "Scope",
+      "x": 1360,
+      "y": 240,
+      "rotation": 0,
+      "params": {
+        "TMin": "",
+        "TMax": "",
+        "YMin": "",
+        "YMax": "",
+        "width": 360,
+        "height": 260,
+        "ShowTickLabels": false
+      }
+    },
+    {
+      "id": "ls_p_out",
+      "type": "Outport",
+      "x": 720,
+      "y": 120,
+      "rotation": 0,
+      "params": {
+        "name": "p_plant_out",
+        "Port": 1
+      }
+    },
+    {
+      "id": "ls_pi_out",
+      "type": "Outport",
+      "x": 720,
+      "y": 340,
+      "rotation": 0,
+      "params": {
+        "name": "pi_plant_out",
+        "Port": 2
+      }
+    },
+    {
+      "id": "ls_pid_out",
+      "type": "Outport",
+      "x": 720,
+      "y": 560,
+      "rotation": 0,
+      "params": {
+        "name": "pid_plant_out",
+        "Port": 3
+      }
+    },
+    {
+      "id": "ls_p_ctrl",
+      "type": "Outport",
+      "x": 360,
+      "y": 40,
+      "rotation": 0,
+      "params": {
+        "name": "p_ctrl",
+        "Port": 4
+      }
+    },
+    {
+      "id": "ls_pi_ctrl",
+      "type": "Outport",
+      "x": 360,
+      "y": 260,
+      "rotation": 0,
+      "params": {
+        "name": "pi_ctrl",
+        "Port": 5
+      }
+    },
+    {
+      "id": "ls_pid_ctrl",
+      "type": "Outport",
+      "x": 360,
+      "y": 480,
+      "rotation": 0,
+      "params": {
+        "name": "pid_ctrl",
+        "Port": 6
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": "r1",
+      "to": "e1",
+      "fromIndex": 0,
+      "toIndex": 1
+    },
+    {
+      "from": "r1",
+      "to": "e2",
+      "fromIndex": 0,
+      "toIndex": 1
+    },
+    {
+      "from": "r1",
+      "to": "e3",
+      "fromIndex": 0,
+      "toIndex": 1
+    },
+    {
+      "from": "e1",
+      "to": "c1",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "c1",
+      "to": "p1",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "p1",
+      "to": "e1",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "p1",
+      "to": "sc1",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "c1",
+      "to": "sc2",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "e2",
+      "to": "c2",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "c2",
+      "to": "p2",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "p2",
+      "to": "e2",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "p2",
+      "to": "sc1",
+      "fromIndex": 0,
+      "toIndex": 1
+    },
+    {
+      "from": "c2",
+      "to": "sc2",
+      "fromIndex": 0,
+      "toIndex": 1
+    },
+    {
+      "from": "e3",
+      "to": "c3",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "c3",
+      "to": "p3",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "p3",
+      "to": "e3",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "p3",
+      "to": "sc1",
+      "fromIndex": 0,
+      "toIndex": 2
+    },
+    {
+      "from": "c3",
+      "to": "sc2",
+      "fromIndex": 0,
+      "toIndex": 2
+    },
+    {
+      "from": "p1",
+      "to": "ls_p_out",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "p2",
+      "to": "ls_pi_out",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "p3",
+      "to": "ls_pid_out",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "c1",
+      "to": "ls_p_ctrl",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "c2",
+      "to": "ls_pi_ctrl",
+      "fromIndex": 0,
+      "toIndex": 0
+    },
+    {
+      "from": "c3",
+      "to": "ls_pid_ctrl",
+      "fromIndex": 0,
+      "toIndex": 0
+    }
+  ],
+  "variables": "",
+  "runtime": 10,
+  "sampleTime": 0.01,
+  "autoRoute": true,
+  "locked": true,
+  "realTime": true
+}

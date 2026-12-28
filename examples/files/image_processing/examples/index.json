@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "file": "denoise_image.m",
+      "title": {
+        "en_US": "Denoise a grayscale image",
+        "fr_FR": "Débruiter une image en niveaux de gris"
+      },
+      "description": {
+        "en_US": "Apply a median filter to synthetic impulse noise.",
+        "fr_FR": "Appliquer un filtre médian à un bruit impulsionnel synthétique."
+      },
+      "tags": [
+        "image",
+        "filtering"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    },
+    {
+      "file": "morphology_shapes.m",
+      "title": {
+        "en_US": "Binary image morphology",
+        "fr_FR": "Morphologie d'images binaires"
+      },
+      "description": {
+        "en_US": "Clean binary regions and display their boundaries.",
+        "fr_FR": "Nettoyer des régions binaires et afficher leurs contours."
+      },
+      "tags": [
+        "image",
+        "morphology"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    },
+    {
+      "file": "rotate_synthetic_image.m",
+      "title": {
+        "en_US": "Rotate a synthetic image",
+        "fr_FR": "Faire pivoter une image synthétique"
+      },
+      "description": {
+        "en_US": "Animate bilinear image rotation without relying on an external image file.",
+        "fr_FR": "Animer une rotation d’image bilinéaire sans dépendre d’un fichier externe."
+      },
+      "tags": [
+        "image",
+        "rotation",
+        "animation"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    },
+    {
+      "file": "sobel_edge_detection.m",
+      "title": {
+        "en_US": "Sobel edge detection",
+        "fr_FR": "Détection de contours de Sobel"
+      },
+      "description": {
+        "en_US": "Compute horizontal and vertical gradients on a self-contained synthetic image.",
+        "fr_FR": "Calculer les gradients horizontaux et verticaux d’une image synthétique autonome."
+      },
+      "tags": [
+        "image",
+        "edges",
+        "sobel"
+      ],
+      "requirements": [
+        "gui"
+      ]
+    }
+  ]
+}
